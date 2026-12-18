@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EconMaster — Cẩm nang & Luyện thi Kinh tế học (Vi mô & Vĩ mô)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              indigo: '#6366f1'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js 4.4.1 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- MathJax 3 Configuration & CDN (no polyfill.io) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'tex2jax_ignore'
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    /* Highlight search matches */
+    mark.hl {
+      background-color: rgba(250, 204, 21, 0.35);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+    /* MathJax responsive scrolling */
+    mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    mjx-container[display="true"] { margin: 0.45em 0 !important; padding: 0.25em 0; }
+
+    /* Range slider styling */
+    input[type="range"] { accent-color: #06b6d4; }
+
+    /* Hide scrollbar for chip bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle fade-in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+
+    /* Print A4 Cheat Sheet Styling */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header, aside, nav, #mobileBottomNav, #aiFab, #aiDrawer, .no-print, button, input, select, textarea, .chip-bar, #toastContainer, #modalRoot {
+        display: none !important;
+      }
+      main, #mainContainer, #tab-knowledge {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .chapter-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px !important;
+      }
+      .chapter-body { display: block !important; }
+      .print-only { display: block !important; }
+      .dark\:bg-slate-900, .dark\:bg-slate-950, .dark\:bg-slate-800, .bg-slate-900, .bg-slate-800 {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .dark\:text-slate-100, .dark\:text-slate-200, .dark\:text-slate-300, .dark\:text-slate-400, .text-slate-300, .text-slate-400 {
+        color: #1e293b !important;
+      }
+      .formula-box {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-cyan-500/30">
+
+  <!-- Print Header -->
+  <div class="print-only text-center border-b-2 border-slate-800 pb-3 mb-4">
+    <h1 class="text-xl font-bold uppercase tracking-wide">TỔNG HỢP CÔNG THỨC & LÝ THUYẾT KINH TẾ HỌC (VI MÔ & VĨ MÔ)</h1>
+    <p class="text-xs text-slate-600">EconMaster — Bản in A4 Cheat Sheet ôn tập toàn diện 10 chương</p>
+  </div>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('knowledge')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-emerald-500 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
+          <i class="fa-solid fa-chart-line text-sm"></i>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <h1 class="font-extrabold text-sm tracking-tight bg-gradient-to-r from-cyan-500 to-indigo-400 bg-clip-text text-transparent">EconMaster</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Cẩm nang & Luyện thi</p>
+        </div>
+      </div>
+
+      <!-- Global Instant Search -->
+      <div class="flex-1 max-w-xl relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input
+          id="globalSearchInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Tìm công thức, lý thuyết (hỗ trợ không dấu: cung cau, GDP, IS-LM...)"
+          class="w-full pl-9 pr-9 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500/60 focus:border-cyan-500 transition placeholder:text-slate-400"
+        />
+        <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openPrintSheet()" title="In Cheat Sheet A4" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+          <i class="fa-solid fa-print text-cyan-500"></i>
+          <span>In A4</span>
+        </button>
+        <button onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối" class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
+        </button>
+        <button onclick="openAiDrawer()" title="Trợ lý AI Kinh tế học" class="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/25 hover:opacity-90 transition">
+          <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Tab Bar -->
+    <nav class="hidden md:block border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-950/60">
+      <div class="max-w-7xl mx-auto px-5 flex items-center gap-1 py-1.5 overflow-x-auto no-scrollbar">
+        <button data-tab="knowledge" onclick="switchTab('knowledge')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <i class="fa-solid fa-book-open"></i> Tra cứu Lý thuyết & Công thức
+        </button>
+        <button data-tab="camera" onclick="switchTab('camera')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <i class="fa-solid fa-camera"></i> Chụp ảnh & Gửi Kiến thức
+          <span id="navPhotoCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-bold">0</span>
+        </button>
+        <button data-tab="exam" onclick="switchTab('exam')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <i class="fa-solid fa-file-pen"></i> Luyện Đề Thi
+        </button>
+        <button data-tab="lab" onclick="switchTab('lab')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <i class="fa-solid fa-chart-area"></i> Đồ thị & Máy tính
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <i class="fa-solid fa-layer-group"></i> Flashcards 3D
+        </button>
+        <div class="ml-auto flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 pl-3">
+          <span id="storageBadge" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="storageStatusText">Đang khởi tạo...</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContainer" class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-24 md:pb-12">
+
+    <!-- ======================================================
+         TAB 1: TRA CỨU LÝ THUYẾT & CÔNG THỨC (DEFAULT HOME)
+    ======================================================= -->
+    <section id="tab-knowledge" class="tab-panel animate-fade-up">
+      <!-- Overview Strip (Trang bìa PDF) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4 no-print">
+        <div onclick="jumpToChapter(2)" class="cursor-pointer group p-3 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/70 dark:border-cyan-500/25 hover:border-cyan-400 transition shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Cung cầu Vi mô</span>
+            <i class="fa-solid fa-scale-balanced text-cyan-500/70 text-xs group-hover:scale-110 transition"></i>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">$Q_D = Q_S$</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Cân bằng $P_e$ & $Q_e$, CS & PS</p>
+        </div>
+        <div onclick="jumpToChapter(6)" class="cursor-pointer group p-3 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-amber-500/25 hover:border-amber-400 transition shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Sản lượng Vĩ mô</span>
+            <i class="fa-solid fa-globe text-amber-500/70 text-xs group-hover:scale-110 transition"></i>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">$GDP = C+I+G+NX$</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">3 phương pháp đo lường</p>
+        </div>
+        <div onclick="jumpToChapter(5)" class="cursor-pointer group p-3 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-500/25 hover:border-emerald-400 transition shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tối đa hóa LN</span>
+            <i class="fa-solid fa-trophy text-emerald-500/70 text-xs group-hover:scale-110 transition"></i>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">$MR = MC$</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Độc quyền & Cạnh tranh HH</p>
+        </div>
+        <div onclick="jumpToChapter(10)" class="cursor-pointer group p-3 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-500/25 hover:border-indigo-400 transition shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Cân bằng Vĩ mô</span>
+            <i class="fa-solid fa-diagram-project text-indigo-500/70 text-xs group-hover:scale-110 transition"></i>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">IS – LM</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Hàng hóa & Tiền tệ</p>
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="chip-bar flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3 no-print">
+        <button data-filter="all" onclick="setKnowledgeFilter('all')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Tất cả (10 chương)</button>
+        <button data-filter="micro" onclick="setKnowledgeFilter('micro')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Vi mô (Ch.1–5)</button>
+        <button data-filter="macro" onclick="setKnowledgeFilter('macro')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Vĩ mô (Ch.6–10)</button>
+        <button data-filter="photos" onclick="setKnowledgeFilter('photos')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">
+          <i class="fa-solid fa-camera mr-1"></i>Ảnh đã gửi
+        </button>
+        <button data-filter="bookmarked" onclick="setKnowledgeFilter('bookmarked')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">
+          <i class="fa-solid fa-bookmark mr-1"></i>Đã lưu (<span id="bookmarkCountChip">0</span>)
+        </button>
+        <button data-filter="formulas" onclick="setKnowledgeFilter('formulas')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Chỉ xem Công thức</button>
+        <button data-filter="tables" onclick="setKnowledgeFilter('tables')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Bảng so sánh</button>
+      </div>
+
+      <!-- Layout: Quick Jump Sidebar (Desktop) + Chapters Container -->
+      <div class="flex gap-5 items-start">
+        <aside class="hidden xl:block w-64 shrink-0 sticky top-32 no-print">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mục lục nhanh</h3>
+              <button onclick="toggleAllChapters()" class="text-[11px] font-semibold text-cyan-500 hover:underline">Mở/Đóng hết</button>
+            </div>
+            <div id="quickJumpList" class="space-y-1 text-xs max-h-[65vh] overflow-y-auto pr-1"></div>
+            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <button onclick="openPrintSheet()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-print text-cyan-500"></i> In bản A4 ôn tập
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="flex-1 min-w-0">
+          <!-- Search Status Banner -->
+          <div id="searchStatusBanner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs flex items-center justify-between no-print">
+            <span id="searchStatusText" class="text-cyan-700 dark:text-cyan-300 font-medium"></span>
+            <button onclick="clearGlobalSearch()" class="font-bold text-cyan-600 dark:text-cyan-400 hover:underline">Xóa lọc</button>
+          </div>
+
+          <!-- Knowledge Content Render Area -->
+          <div id="knowledgeContainer" class="space-y-4"></div>
+
+          <!-- Conclusion & Exam Notes (Page 6 PDF) -->
+          <div class="chapter-card mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-white to-cyan-500/10 dark:from-indigo-500/10 dark:via-slate-900 dark:to-cyan-500/10 border border-indigo-200 dark:border-indigo-500/30 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <div class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base">Kết luận & Lưu ý vàng khi làm bài tập (Trang 6 PDF)</h3>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-amber-500 mt-1 text-xs"></i><span><strong>Vĩ mô (AD-AS / IS-LM):</strong> Luôn <em>vẽ đồ thị ban đầu</em> → xác định <em>đường dịch chuyển</em> → tìm <em>giao điểm cân bằng mới</em> → kết luận đầy đủ về tăng trưởng $Y$, lạm phát $P$, lãi suất $r$ và thất nghiệp $u$.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-cyan-500 mt-1 text-xs"></i><span><strong>Vi mô (Cạnh tranh hoàn hảo):</strong> Nhớ kiểm tra điều kiện đóng cửa ($P \le AVC_{\min}$) và điểm hòa vốn ($P = ATC_{\min}$) <em>trước khi</em> viết phương trình đường cung của doanh nghiệp.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 2: CHỤP ẢNH & GỬI KIẾN THỨC / CÔNG THỨC
+    ======================================================= -->
+    <section id="tab-camera" class="tab-panel hidden animate-fade-up">
+      <div class="max-w-5xl mx-auto space-y-5">
+        <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-camera-retro text-cyan-500"></i>
+                Chụp ảnh & Gửi Kiến thức / Công thức
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chụp vở ghi, bảng trắng hoặc tải ảnh slide → AI tự động trích xuất lý thuyết, công thức LaTeX & tạo câu hỏi trắc nghiệm.</p>
+            </div>
+            <button onclick="openManualEntry()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+              <i class="fa-solid fa-plus mr-1 text-emerald-500"></i> Thêm thủ công
+            </button>
+          </div>
+
+          <!-- Dual Capture Mode -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <!-- Mode 1: Camera -->
+            <div class="p-4 rounded-2xl border-2 border-dashed border-cyan-400/50 bg-cyan-500/5 flex flex-col items-center justify-center text-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-camera"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Chụp ảnh trực tiếp (Camera)</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Dùng webcam / camera sau điện thoại sắc nét</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="startCameraModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-600 text-white shadow-md shadow-cyan-500/20 transition">
+                  <i class="fa-solid fa-video mr-1.5"></i> Mở Camera trực tiếp
+                </button>
+                <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 transition">
+                  <i class="fa-solid fa-mobile-screen mr-1"></i> Camera máy
+                  <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageFileInput(event)" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Mode 2: Upload / Drag Drop / Paste -->
+            <div id="dropZone" class="p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col items-center justify-center text-center gap-2.5 transition cursor-pointer" onclick="document.getElementById('fileUploadInput').click()">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Tải ảnh / Kéo thả / Dán Ctrl+V</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Hỗ trợ JPG, PNG, WebP (tự động nén JPEG &lt;150KB)</p>
+              </div>
+              <span class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500 hover:bg-indigo-600 text-white transition">
+                <i class="fa-solid fa-folder-open mr-1.5"></i> Chọn ảnh từ thiết bị
+              </span>
+              <input id="fileUploadInput" type="file" accept="image/*" class="hidden" onchange="handleImageFileInput(event)" />
+            </div>
+          </div>
+
+          <!-- Attached Image Preview -->
+          <div id="photoPreviewWrap" class="hidden mb-4 p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center gap-4">
+            <img id="photoPreviewImg" src="" alt="Xem trước ảnh" class="w-36 h-36 object-cover rounded-xl border border-slate-300 dark:border-slate-600 shadow cursor-zoom-in" onclick="openLightbox(this.src)" />
+            <div class="flex-1 w-full space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Ảnh đã sẵn sàng (<span id="photoSizeLabel">0 KB</span>)</span>
+                <button onclick="clearSelectedPhoto()" class="text-xs text-rose-500 hover:underline font-semibold"><i class="fa-solid fa-trash mr-1"></i>Xóa ảnh</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select id="photoChapterSelect" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                  <option value="auto">Tự động phân loại chương</option>
+                  <option value="Chương 1">Chương 1 (Vi mô - PPF)</option>
+                  <option value="Chương 2">Chương 2 (Cung - Cầu & Co giãn)</option>
+                  <option value="Chương 3">Chương 3 (Hành vi NTD)</option>
+                  <option value="Chương 4">Chương 4 (Sản xuất & Chi phí)</option>
+                  <option value="Chương 5">Chương 5 (Cấu trúc Thị trường)</option>
+                  <option value="Chương 6">Chương 6 (GDP & CPI)</option>
+                  <option value="Chương 7">Chương 7 (Thất nghiệp & Lạm phát)</option>
+                  <option value="Chương 8">Chương 8 (AD-AS & Keynes)</option>
+                  <option value="Chương 9">Chương 9 (Tiền tệ & LM)</option>
+                  <option value="Chương 10">Chương 10 (IS-LM & Mở cửa)</option>
+                  <option value="Bổ sung">Bổ sung khác</option>
+                </select>
+                <input id="photoNoteInput" type="text" placeholder="Ghi chú thêm (vd: Công thức này áp dụng khi nào?)" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="btnExtractAI" onclick="extractFormulaWithAI()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-md hover:opacity-95 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Phân tích & Trích xuất bằng AI (Gemini)
+                </button>
+                <button id="btnQuizFromPhoto" onclick="generateQuizFromPhotoAI()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-amber-500 text-white shadow-md hover:opacity-95 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i> Tạo câu hỏi trắc nghiệm từ ảnh này
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable AI/Manual Result Form -->
+          <div id="extractFormWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-cyan-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span id="extractFormHeading">Kiểm tra & chỉnh sửa trước khi lưu</span>
+              </h3>
+              <button onclick="hideExtractForm()" class="text-xs text-slate-400 hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="editingEntryId" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="extTitle" type="text" placeholder="Tiêu đề ngắn gọn *" class="sm:col-span-2 px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <select id="extPart" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                <option value="Vi mô">Vi mô</option>
+                <option value="Vĩ mô">Vĩ mô</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="extChapter" type="text" placeholder="Chương (vd: Chương 2)" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <input id="extTags" type="text" placeholder="Từ khóa (phân cách bằng dấu phẩy)" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Lý thuyết / Giải thích</label>
+              <textarea id="extTheory" rows="2" placeholder="Giải thích lý thuyết rõ ràng, súc tích..." class="w-full mt-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Công thức LaTeX (mỗi dòng 1 công thức, vd: $$E_D = \frac{\%\Delta Q_D}{\%\Delta P}$$)</label>
+              <textarea id="extFormulas" rows="2" oninput="previewExtractedMath()" placeholder="$$MR = MC$$" class="w-full mt-1 px-3 py-2 rounded-xl text-sm font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+              <div id="extMathPreview" class="mt-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm min-h-[38px]"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Giải thích ký hiệu / biến số</label>
+                <textarea id="extSymbols" rows="2" placeholder="P: Giá, Q: Sản lượng..." class="w-full mt-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Ví dụ / Lưu ý làm bài</label>
+                <textarea id="extExample" rows="2" placeholder="Ví dụ áp dụng hoặc mẹo thi..." class="w-full mt-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button onclick="hideExtractForm()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 hover:opacity-80">Hủy</button>
+              <button onclick="saveUserKnowledgeEntry()" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Lưu vào Kho kiến thức
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Library of Submitted Knowledge -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i class="fa-solid fa-photo-film text-amber-500"></i>
+              Thư viện Kiến thức & Công thức đã gửi (<span id="userLibraryCount">0</span>)
+            </h3>
+            <div class="flex items-center gap-2">
+              <input id="photoLibSearch" oninput="renderUserLibrary()" type="text" placeholder="Lọc trong thư viện..." class="px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+              <select id="photoLibPartFilter" onchange="renderUserLibrary()" class="px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <option value="all">Tất cả phần</option>
+                <option value="Vi mô">Vi mô</option>
+                <option value="Vĩ mô">Vĩ mô</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+          </div>
+          <div id="userLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 3: LUYỆN ĐỀ THI (40 CÂU + CÂU HỎI TỪ ẢNH)
+    ======================================================= -->
+    <section id="tab-exam" class="tab-panel hidden animate-fade-up">
+      <div class="max-w-5xl mx-auto">
+        <!-- Exam Config Panel -->
+        <div id="examConfigPanel" class="space-y-4">
+          <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold flex items-center gap-2">
+                  <i class="fa-solid fa-file-pen text-emerald-500"></i>
+                  Phòng Luyện Đề Thi Kinh Tế Học
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ngân hàng <strong>40 câu hỏi chuẩn hóa</strong> (đã kiểm chứng toán học) + câu hỏi AI tạo từ ảnh của bạn.</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                Tổng câu hiện có: <span id="totalExamBankCount">40</span> câu
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Mode -->
+              <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Chế độ làm bài</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="selectExamMode('practice')" id="modePracticeBtn" class="exam-mode-btn p-2.5 rounded-xl border-2 text-left transition">
+                    <div class="text-xs font-bold">Luyện tập</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Xem giải thích ngay</div>
+                  </button>
+                  <button type="button" onclick="selectExamMode('real')" id="modeRealBtn" class="exam-mode-btn p-2.5 rounded-xl border-2 text-left transition">
+                    <div class="text-xs font-bold">Thi thật</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">Bấm giờ & nộp bài</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Scope -->
+              <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Phạm vi kiến thức</label>
+                <select id="examScopeSelect" onchange="toggleCustomChaptersBox()" class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option value="all">Toàn bộ (Vi mô + Vĩ mô)</option>
+                  <option value="micro">Chỉ Kinh tế Vi mô (Ch.1–5)</option>
+                  <option value="macro">Chỉ Kinh tế Vĩ mô (Ch.6–10)</option>
+                  <option value="photo">Câu hỏi từ ảnh đã gửi</option>
+                  <option value="custom">Chọn nhiều chương cụ thể...</option>
+                </select>
+              </div>
+
+              <!-- Count -->
+              <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Số lượng câu hỏi</label>
+                <select id="examCountSelect" class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option value="10">10 câu (15 phút)</option>
+                  <option value="20" selected>20 câu (30 phút)</option>
+                  <option value="30">30 câu (45 phút)</option>
+                  <option value="999">Tất cả câu phù hợp</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Custom chapters checkboxes -->
+            <div id="customChaptersBox" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-semibold mb-2 text-slate-500">Chọn các chương muốn luyện tập:</div>
+              <div id="customChaptersGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                <input id="shuffleExamChk" type="checkbox" checked class="rounded text-cyan-500" />
+                Xáo trộn thứ tự câu hỏi
+              </label>
+              <button onclick="startExam()" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25 hover:opacity-95 transition">
+                <i class="fa-solid fa-play mr-1.5"></i> Bắt đầu làm bài
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam History -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-indigo-400"></i> Lịch sử làm bài gần đây</h3>
+              <button onclick="clearExamHistory()" class="text-[11px] text-rose-400 hover:underline">Xóa lịch sử</button>
+            </div>
+            <div id="examHistoryList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Active Exam Runner -->
+        <div id="examRunnerPanel" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="examModeBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-500"></span>
+              <span class="text-xs font-semibold">Câu <span id="examCurIdx">1</span> / <span id="examTotalIdx">10</span></span>
+            </div>
+            <div id="examTimerWrap" class="hidden px-3 py-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-sm font-bold flex items-center gap-1.5">
+              <i class="fa-regular fa-clock"></i> <span id="examTimerText">15:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleFlagQuestion()" id="flagBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-400 transition">
+                <i class="fa-regular fa-flag mr-1"></i> Xem lại
+              </button>
+              <button onclick="submitExam()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white transition">
+                Nộp bài
+              </button>
+              <button onclick="exitExam()" class="px-2.5 py-1.5 rounded-xl text-xs text-slate-400 hover:text-rose-400" title="Thoát">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
+            <div class="lg:col-span-3 p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="examQuestionChapter" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+                <button onclick="askAiAboutCurrentQuestion()" class="text-[11px] font-semibold text-indigo-500 hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Hỏi AI câu này
+                </button>
+              </div>
+              <div id="examQuestionText" class="text-sm sm:text-base font-semibold leading-relaxed"></div>
+              <div id="examOptionsList" class="space-y-2.5"></div>
+              <div id="examExplanationBox" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-slate-700 dark:text-slate-200"></div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="prevQuestion()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                  <i class="fa-solid fa-arrow-left mr-1"></i> Câu trước
+                </button>
+                <button onclick="nextQuestion()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-600 text-white transition">
+                  Câu tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Palette -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Bảng câu hỏi</div>
+              <div id="examPalette" class="grid grid-cols-5 gap-1.5"></div>
+              <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-500 space-y-1">
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-500"></span> Đã trả lời</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Đánh dấu xem lại</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Result Panel -->
+        <div id="examResultPanel" class="hidden space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+              <div class="text-center md:text-left">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kết quả bài thi</span>
+                <div class="text-4xl font-extrabold mt-1 bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                  <span id="resScore">0.0</span> / 10
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-2 text-xs font-semibold">
+                  <span class="text-emerald-500"><i class="fa-solid fa-check mr-1"></i>Đúng: <b id="resCorrect">0</b></span>
+                  <span class="text-rose-500"><i class="fa-solid fa-xmark mr-1"></i>Sai: <b id="resWrong">0</b></span>
+                  <span class="text-slate-400"><i class="fa-regular fa-circle mr-1"></i>Bỏ qua: <b id="resSkip">0</b></span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="retryWrongQuestions()" id="btnRetryWrong" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition">
+                  <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại câu sai
+                </button>
+                <button onclick="exitExam()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:opacity-90 transition">
+                  Về màn hình cấu hình
+                </button>
+              </div>
+            </div>
+
+            <!-- Accuracy Chart -->
+            <div class="mt-5">
+              <h3 class="text-sm font-bold mb-2">Phân tích độ chính xác theo từng chương</h3>
+              <div class="h-56 w-full relative">
+                <canvas id="examAccuracyChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Review -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">Xem lại chi tiết từng câu</h3>
+              <div class="flex gap-1.5 text-xs">
+                <button onclick="renderExamReview('all')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">Tất cả</button>
+                <button onclick="renderExamReview('wrong')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 font-semibold">Câu sai</button>
+                <button onclick="renderExamReview('flagged')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-semibold">Đánh dấu</button>
+              </div>
+            </div>
+            <div id="examReviewList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 4: ĐỒ THỊ & MÁY TÍNH KINH TẾ
+    ======================================================= -->
+    <section id="tab-lab" class="tab-panel hidden animate-fade-up space-y-5">
+      <!-- Graph 1: Supply-Demand & Tax -->
+      <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-500">Biểu đồ 1 — Vi mô (PDF Trang 2)</span>
+            <h2 class="text-lg font-extrabold">Mô hình Cung - Cầu, Thặng dư & Tác động Thuế</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Mặc định: Cầu (D) $P = 50 - 0.75Q$, Cung (S) $P = 10 + 0.25Q$, cân bằng $E(40, 20)$.</p>
+          </div>
+          <button onclick="resetSDGraph()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Đặt lại mặc định PDF
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 h-72 sm:h-80 relative">
+            <canvas id="sdChart"></canvas>
+          </div>
+          <div class="space-y-3">
+            <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>Chặn trên Cầu ($P_{\max}$)</span><b id="valDInt">50</b></div>
+                <input id="slDInt" type="range" min="30" max="80" step="1" value="50" oninput="updateSDGraph()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Độ dốc Cầu ($|a|$)</span><b id="valDSlope">0.75</b></div>
+                <input id="slDSlope" type="range" min="0.25" max="1.5" step="0.05" value="0.75" oninput="updateSDGraph()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Chặn dưới Cung ($P_{\min}$)</span><b id="valSInt">10</b></div>
+                <input id="slSInt" type="range" min="0" max="30" step="1" value="10" oninput="updateSDGraph()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Độ dốc Cung ($c$)</span><b id="valSSlope">0.25</b></div>
+                <input id="slSSlope" type="range" min="0.1" max="1.0" step="0.05" value="0.25" oninput="updateSDGraph()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 text-rose-500 font-semibold"><span>Thuế đơn vị ($t$/đvsp)</span><b id="valTax">0</b></div>
+                <input id="slTax" type="range" min="0" max="25" step="1" value="0" oninput="updateSDGraph()" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Live KPIs -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Giá mua ($P_d$) / Bán ($P_s$)</div>
+                <div id="kpiPrices" class="font-bold text-sm text-cyan-600 dark:text-cyan-400">20.0 / 20.0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Sản lượng ($Q_e$)</div>
+                <div id="kpiQty" class="font-bold text-sm text-emerald-600 dark:text-emerald-400">40.0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+                <div class="text-slate-500 dark:text-slate-400">CS (Tiêu dùng)</div>
+                <div id="kpiCS" class="font-bold text-sm">600.0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+                <div class="text-slate-500 dark:text-slate-400">PS (Sản xuất)</div>
+                <div id="kpiPS" class="font-bold text-sm">200.0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Thuế CP thu ($T$)</div>
+                <div id="kpiTaxRev" class="font-bold text-sm text-amber-600 dark:text-amber-400">0.0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Tổn thất (DWL)</div>
+                <div id="kpiDWL" class="font-bold text-sm text-rose-500">0.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graph 2: IS - LM -->
+      <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Biểu đồ 2 — Vĩ mô (PDF Trang 5)</span>
+            <h2 class="text-lg font-extrabold">Cân bằng Vĩ mô trong Mô hình IS - LM</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Mặc định: IS $r = 12 - 0.1Y$, LM $r = 2 + 0.15Y$, cân bằng $E(Y^* = 40, r^* = 8\%)$.</p>
+          </div>
+          <button onclick="resetISLMGraph()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Đặt lại mặc định PDF
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 h-72 sm:h-80 relative">
+            <canvas id="islmChart"></canvas>
+          </div>
+          <div class="space-y-3">
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs">
+              <div>
+                <div class="flex justify-between mb-1 font-semibold text-indigo-500"><span>Cú sốc Tài khóa ($\Delta$ IS)</span><b id="valISShift">0</b></div>
+                <input id="slISShift" type="range" min="-4" max="4" step="0.5" value="0" oninput="updateISLMGraph()" class="w-full" />
+                <p class="text-[10px] text-slate-400 mt-0.5">Kéo phải: Tăng G / Giảm T (mở rộng). Kéo trái: Thắt chặt.</p>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold text-amber-500"><span>Cú sốc Tiền tệ ($\Delta$ LM)</span><b id="valLMShift">0</b></div>
+                <input id="slLMShift" type="range" min="-4" max="4" step="0.5" value="0" oninput="updateISLMGraph()" class="w-full" />
+                <p class="text-[10px] text-slate-400 mt-0.5">Kéo phải: Tăng MS/P (dịch phải). Kéo trái: Thắt chặt tiền tệ.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Sản lượng mới ($Y^*$)</div>
+                <div id="kpiY" class="font-extrabold text-base text-indigo-500">40.0</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <div class="text-slate-500 dark:text-slate-400">Lãi suất mới ($r^*$)</div>
+                <div id="kpiR" class="font-extrabold text-base text-amber-500">8.0%</div>
+              </div>
+            </div>
+            <div id="islmInsightBox" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+              Trạng thái cân bằng ban đầu theo PDF: $Y^* = 40$ và $r^* = 8\%$.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Calculators -->
+      <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="text-lg font-extrabold mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-emerald-500"></i>
+          Bộ Máy tính Kinh tế nhanh (Giải chi tiết bằng MathJax)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Calc 1: Arc Elasticity -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 class="text-sm font-bold text-cyan-500">1. Độ co giãn khoảng ($E_D$ Arc)</h3>
+            <div class="grid grid-cols-4 gap-2 text-xs">
+              <label>P0 <input id="c_p0" type="number" value="10" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>Q0 <input id="c_q0" type="number" value="100" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>P1 <input id="c_p1" type="number" value="12" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>Q1 <input id="c_q1" type="number" value="80" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+            </div>
+            <button onclick="calcArc()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-white">Tính ngay</button>
+            <div id="resArc" class="text-xs text-slate-700 dark:text-slate-300 pt-1"></div>
+          </div>
+
+          <!-- Calc 2: Monopoly -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 class="text-sm font-bold text-emerald-500">2. Độc quyền ($P = b - aQ$, $MC$ hằng số)</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label>b <input id="c_mb" type="number" value="100" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>a <input id="c_ma" type="number" value="1" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>MC <input id="c_mc" type="number" value="20" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+            </div>
+            <button onclick="calcMonopoly()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white">Tính ngay</button>
+            <div id="resMono" class="text-xs text-slate-700 dark:text-slate-300 pt-1"></div>
+          </div>
+
+          <!-- Calc 3: Keynesian Multiplier -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 class="text-sm font-bold text-amber-500">3. Số nhân Chi tiêu ($m$) & $\Delta Y$</h3>
+            <div class="grid grid-cols-4 gap-2 text-xs">
+              <label>MPC <input id="c_mpc" type="number" step="0.05" value="0.8" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>t <input id="c_t" type="number" step="0.05" value="0.2" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>MPM <input id="c_mpm" type="number" step="0.05" value="0.14" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>$\Delta AD_0$ <input id="c_dad" type="number" value="50" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+            </div>
+            <button onclick="calcMultiplier()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white">Tính ngay</button>
+            <div id="resMult" class="text-xs text-slate-700 dark:text-slate-300 pt-1"></div>
+          </div>
+
+          <!-- Calc 4: Money Multiplier -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 class="text-sm font-bold text-indigo-400">4. Số nhân Tiền tệ ($mm$) & Cung tiền</h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label>cr (C/D) <input id="c_cr" type="number" step="0.05" value="0.2" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>rr (R/D) <input id="c_rr" type="number" step="0.05" value="0.1" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>MB <input id="c_mb" type="number" value="100" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+            </div>
+            <button onclick="calcMoneyMult()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500 text-white">Tính ngay</button>
+            <div id="resMoney" class="text-xs text-slate-700 dark:text-slate-300 pt-1"></div>
+          </div>
+
+          <!-- Calc 5: Deflator / CPI / Okun -->
+          <div class="md:col-span-2 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 class="text-sm font-bold text-rose-400">5. Chỉ số GDP Deflator / Lạm phát ($\pi$) / Định luật Okun</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+              <label>GDP_n <input id="c_gdpn" type="number" value="1200" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>GDP_r <input id="c_gdpr" type="number" value="1000" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>CPI_{t-1} <input id="c_cpi0" type="number" value="120" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>CPI_t <input id="c_cpi1" type="number" value="126" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>u - u* (%) <input id="c_ugap" type="number" step="0.5" value="2" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+              <label>$\alpha$ (Okun) <input id="c_alpha" type="number" step="0.5" value="2" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /></label>
+            </div>
+            <button onclick="calcMacroIndices()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500 text-white">Tính ngay</button>
+            <div id="resMacro" class="text-xs text-slate-700 dark:text-slate-300 pt-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 5: FLASHCARDS 3D
+    ======================================================= -->
+    <section id="tab-flashcards" class="tab-panel hidden animate-fade-up">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <select id="fcFilter" onchange="buildFlashcardsDeck()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <option value="all">Tất cả (10 chương + Ảnh)</option>
+              <option value="Vi mô">Chỉ Vi mô</option>
+              <option value="Vĩ mô">Chỉ Vĩ mô</option>
+              <option value="photo">Từ ảnh đã gửi</option>
+              <option value="review">Cần ôn lại</option>
+            </select>
+            <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 transition">
+              <i class="fa-solid fa-shuffle mr-1 text-cyan-500"></i> Xáo trộn
+            </button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">
+            Thẻ <b id="fcIndex">0</b> / <b id="fcTotal">0</b>
+          </span>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="perspective-1000 h-72 sm:h-80 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fcInner" class="relative w-full h-full preserve-3d">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcChapterBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-500">Chương</span>
+                <span class="text-[11px] text-slate-400"><i class="fa-solid fa-rotate mr-1"></i>Nhấn để lật (Space)</span>
+              </div>
+              <div class="text-center space-y-2 my-auto">
+                <div id="fcFront" class="text-lg sm:text-xl font-extrabold leading-snug"></div>
+              </div>
+              <div class="text-center text-[11px] text-slate-400">Mặt trước — Câu hỏi / Tên công thức</div>
+            </div>
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white border border-indigo-500/40 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Đáp án / Công thức</span>
+                <span id="fcStatusTag" class="text-[11px] text-indigo-300"></span>
+              </div>
+              <div id="fcBack" class="text-center text-base sm:text-lg leading-relaxed my-auto overflow-y-auto max-h-48 px-1"></div>
+              <div class="text-center text-[11px] text-indigo-300">Mặt sau — Nhấn để quay lại</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400">
+            <i class="fa-solid fa-chevron-left mr-1"></i> Trước
+          </button>
+          <div class="flex gap-2">
+            <button onclick="markFlashcard('review')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25">
+              <i class="fa-solid fa-repeat mr-1"></i> Cần ôn lại
+            </button>
+            <button onclick="markFlashcard('mastered')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25">
+              <i class="fa-solid fa-check mr-1"></i> Đã thuộc
+            </button>
+          </div>
+          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400">
+            Sau <i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+        <p class="text-center text-[11px] text-slate-400">Mẹo: Dùng phím <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">Space</kbd> để lật thẻ, <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">→</kbd> để chuyển thẻ.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+    <div class="grid grid-cols-5 h-16 items-center text-[10px] font-semibold">
+      <button data-tab="knowledge" onclick="switchTab('knowledge')" class="mob-tab-btn flex flex-col items-center gap-1 py-1">
+        <i class="fa-solid fa-book-open text-base"></i><span>Tra cứu</span>
+      </button>
+      <button data-tab="exam" onclick="switchTab('exam')" class="mob-tab-btn flex flex-col items-center gap-1 py-1">
+        <i class="fa-solid fa-file-pen text-base"></i><span>Luyện thi</span>
+      </button>
+      <button data-tab="camera" onclick="switchTab('camera')" class="mob-tab-btn flex flex-col items-center -mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/30 text-lg">
+          <i class="fa-solid fa-camera"></i>
+        </div>
+        <span class="mt-0.5 text-cyan-500">Chụp ảnh</span>
+      </button>
+      <button data-tab="lab" onclick="switchTab('lab')" class="mob-tab-btn flex flex-col items-center gap-1 py-1">
+        <i class="fa-solid fa-chart-area text-base"></i><span>Đồ thị</span>
+      </button>
+      <button data-tab="flashcards" onclick="switchTab('flashcards')" class="mob-tab-btn flex flex-col items-center gap-1 py-1">
+        <i class="fa-solid fa-layer-group text-base"></i><span>Thẻ 3D</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FLOATING AI ASSISTANT DRAWER -->
+  <div id="aiDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-500/10 to-cyan-500/10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center">
+          <i class="fa-solid fa-robot text-sm"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm">Trợ lý AI Kinh tế học</h3>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Hỏi công thức, giải bài tập từng bước</p>
+        </div>
+      </div>
+      <button onclick="closeAiDrawer()" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-sm">
+      <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs leading-relaxed">
+        Xin chào! Mình là trợ lý AI Kinh tế học của <b>EconMaster</b>. Bạn có thể hỏi mình giải thích sâu bất kỳ công thức nào trong 10 chương, hoặc gửi một bài tập Vi mô / Vĩ mô để mình giải từng bước kèm LaTeX nhé!
+      </div>
+    </div>
+    <form onsubmit="sendAiChatMessage(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+      <input id="aiChatInput" type="text" placeholder="Hỏi AI (vd: Giải thích hiệu ứng Crowding-out)..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <button type="submit" id="aiSendBtn" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold transition">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- MODAL ROOT (Camera & Lightbox) -->
+  <div id="modalRoot"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- ======================================================
+       JAVASCRIPT + FIREBASE MODULE
+  ======================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const apiKey = ""; // Canvas runtime provides key automatically when empty
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'econmaster-vn-default';
+
+    // Storage State
+    const LS_KEYS = {
+      photos: 'econmaster_user_photos_v1',
+      bookmarks: 'econmaster_bookmarks_v1',
+      history: 'econmaster_exam_history_v1',
+      aiQuestions: 'econmaster_ai_questions_v1',
+      fcStatus: 'econmaster_fc_status_v1',
+      theme: 'econmaster_theme_v1'
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUserId = null;
+    let isCloudReady = false;
+
+    // Global App Data
+    window.state = {
+      activeTab: 'knowledge',
+      knowledgeFilter: 'all',
+      searchQuery: '',
+      bookmarks: JSON.parse(localStorage.getItem(LS_KEYS.bookmarks) || '[]'),
+      userEntries: JSON.parse(localStorage.getItem(LS_KEYS.photos) || '[]'),
+      examHistory: JSON.parse(localStorage.getItem(LS_KEYS.history) || '[]'),
+      aiQuestions: JSON.parse(localStorage.getItem(LS_KEYS.aiQuestions) || '[]'),
+      fcStatus: JSON.parse(localStorage.getItem(LS_KEYS.fcStatus) || '{}'),
+      selectedPhotoBase64: null,
+      selectedPhotoSizeKB: 0
+    };
+
+    function setStorageBadge(text, online = true) {
+      const el = document.getElementById('storageStatusText');
+      if (el) el.textContent = text;
+      const dot = document.querySelector('#storageBadge span');
+      if (dot) dot.className = `w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-amber-400'}`;
+    }
+
+    // Initialize Firebase gracefully with fallback to localStorage
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setStorageBadge('Lưu cục bộ (Offline)', false);
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUserId = auth.currentUser?.uid;
+        if (!currentUserId) {
+          setStorageBadge('Lưu cục bộ', false);
+          return;
+        }
+        isCloudReady = true;
+        setStorageBadge('Đồng bộ Cloud', true);
+        subscribeCloudData();
+      } catch (err) {
+        console.debug('Cloud storage unavailable, using localStorage fallback.');
+        setStorageBadge('Lưu cục bộ (Sẵn sàng)', false);
+      }
+    }
+
+    function subscribeCloudData() {
+      if (!isCloudReady || !currentUserId) return;
+      const entriesRef = collection(db, 'artifacts', appId, 'users', currentUserId, 'entries');
+      onSnapshot(entriesRef, (snap) => {
+        const items = [];
+        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        window.state.userEntries = items;
+        localStorage.setItem(LS_KEYS.photos, JSON.stringify(items));
+        window.refreshPhotoDependentUI?.();
+      }, () => {});
+
+      const metaRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'meta', 'state');
+      onSnapshot(metaRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.bookmarks)) {
+            window.state.bookmarks = data.bookmarks;
+            localStorage.setItem(LS_KEYS.bookmarks, JSON.stringify(data.bookmarks));
+          }
+          if (Array.isArray(data.examHistory)) {
+            window.state.examHistory = data.examHistory;
+            localStorage.setItem(LS_KEYS.history, JSON.stringify(data.examHistory));
+          }
+          if (Array.isArray(data.aiQuestions)) {
+            window.state.aiQuestions = data.aiQuestions;
+            localStorage.setItem(LS_KEYS.aiQuestions, JSON.stringify(data.aiQuestions));
+          }
+          window.refreshMetaDependentUI?.();
+        }
+      }, () => {});
+    }
+
+    window.persistEntry = async (entry) => {
+      localStorage.setItem(LS_KEYS.photos, JSON.stringify(window.state.userEntries));
+      if (isCloudReady && currentUserId) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUserId, 'entries', entry.id), entry);
+        } catch (e) { console.debug('Firestore write fallback to local'); }
+      }
+    };
+
+    window.removeEntryCloud = async (id) => {
+      localStorage.setItem(LS_KEYS.photos, JSON.stringify(window.state.userEntries));
+      if (isCloudReady && currentUserId) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUserId, 'entries', id));
+        } catch (e) { console.debug('Firestore delete fallback to local'); }
+      }
+    };
+
+    window.persistMeta = async () => {
+      localStorage.setItem(LS_KEYS.bookmarks, JSON.stringify(window.state.bookmarks));
+      localStorage.setItem(LS_KEYS.history, JSON.stringify(window.state.examHistory));
+      localStorage.setItem(LS_KEYS.aiQuestions, JSON.stringify(window.state.aiQuestions));
+      localStorage.setItem(LS_KEYS.fcStatus, JSON.stringify(window.state.fcStatus));
+      if (isCloudReady && currentUserId) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUserId, 'meta', 'state'), {
+            bookmarks: window.state.bookmarks,
+            examHistory: window.state.examHistory.slice(0, 30),
+            aiQuestions: window.state.aiQuestions.slice(0, 60)
+          });
+        } catch (e) { console.debug('Firestore meta fallback to local'); }
+      }
+    };
+
+    // Gemini API Helper with exponential backoff
+    window.callGeminiAPI = async (payload) => {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let delay = 1000;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (attempt === 2) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    };
+
+    initCloudStorage();
+  </script>
+
+  <script>
+    /* ======================================================
+       COMPLETE PRE-LOADED DATA: ALL 10 CHAPTERS (CLEANED OCR)
+    ======================================================= */
+    const CHAPTERS_DATA = [
+      {
+        id: 1,
+        code: 'Chương 1',
+        part: 'Vi mô',
+        title: 'Khái quát về Kinh tế học Vi mô & Đường giới hạn Khả năng Sản xuất (PPF)',
+        tags: ['vi mo', 'chi phi co hoi', 'ppf', 'khan hiem', 'hieu qua san xuat'],
+        theories: [
+          '<strong>Khái niệm cơ bản:</strong> Kinh tế học vi mô nghiên cứu hành vi ứng xử của các chủ thể kinh tế nhỏ lẻ (người tiêu dùng, doanh nghiệp, chính phủ) trong việc lựa chọn phân bổ nguồn lực khan hiếm.',
+          '<strong>Chi phí cơ hội (Opportunity Cost):</strong> Giá trị của cơ hội tốt nhất bị bỏ qua khi đưa ra một sự lựa chọn kinh tế.',
+          '<strong>Đường giới hạn Khả năng Sản xuất (PPF):</strong> Biểu diễn các kết hợp sản lượng tối đa mà nền kinh tế có thể sản xuất được với nguồn lực và công nghệ hiện có.'
+        ],
+        formulas: [
+          { name: 'Các vị trí trên đường PPF', tex: '\\text{Trên PPF: Hiệu quả} \\quad | \\quad \\text{Trong PPF: Lãng phí} \\quad | \\quad \\text{Ngoài PPF: Không khả thi}', note: 'Dựa trên nguồn lực và công nghệ hiện tại.' }
+        ],
+        tables: []
+      },
+      {
+        id: 2,
+        code: 'Chương 2',
+        part: 'Vi mô',
+        title: 'Cung - Cầu, Giá Cân bằng & Độ co giãn',
+        tags: ['cung cau', 'can bang', 'thang du', 'cs', 'ps', 'thue', 'co gian', 'elasticity', 'arc', 'ed', 'es', 'exy', 'ei'],
+        theories: [
+          '<strong>Trạng thái cân bằng thị trường:</strong> Đạt được khi $Q_D = Q_S$ hay $P_d = P_s \\Rightarrow$ xác định giá cân bằng $P_e$ và sản lượng cân bằng $Q_e$.',
+          'Nếu $P > P_e$: Dư thừa hàng hóa ($Q_S > Q_D$). Nếu $P < P_e$: Thiếu hụt hàng hóa ($Q_D > Q_S$).',
+          '<strong>Thặng dư thị trường:</strong> $CS$ là diện tích dưới đường cầu, trên đường giá. $PS$ là diện tích trên đường cung, dưới đường giá.',
+          '<strong>Tác động của Thuế & Trợ cấp:</strong> Thuế $t$/đvsp đánh vào NSX: đường cung dịch lên $P_{st} = P_s + t$ hay $Q_{st} = c(P - t) + d$. Giá mua: $P_d$, giá bán thực nhận: $P_s = P_d - t$. Thuế cố định $T$: không làm đổi sản lượng tối ưu ngắn hạn, lợi nhuận giảm đúng bằng $T$.'
+        ],
+        formulas: [
+          { name: 'Hàm Cầu & Hàm Cung', tex: 'Q_D = a \\cdot P + b \\ (a < 0) \\qquad Q_S = c \\cdot P + d \\ (c > 0)', note: '$a = \\Delta Q_D / \\Delta P$, $c = \\Delta Q_S / \\Delta P$.' },
+          { name: 'Thặng dư Tiêu dùng (CS) & Sản xuất (PS)', tex: 'CS = \\frac{1}{2}(P_{\\max} - P_e) \\cdot Q_e \\qquad PS = \\frac{1}{2}(P_e - P_{\\min}) \\cdot Q_e', note: 'Áp dụng cho đường cung/cầu tuyến tính.' },
+          { name: 'Độ co giãn của cầu theo giá', tex: 'E_D = \\frac{\\%\\Delta Q_D}{\\%\\Delta P} = Q\'_D(P) \\cdot \\frac{P}{Q_D} = \\frac{1}{P\'_d(Q)} \\cdot \\frac{P}{Q_D}', note: '$|E_D|>1$: nhiều; $|E_D|<1$: ít; $|E_D|=1$: đơn vị.' }
+        ],
+        tables: [
+          {
+            title: 'Bảng tổng hợp các Công thức Độ co giãn (Elasticity)',
+            headers: ['Chỉ số', 'Công thức tính', 'Ý nghĩa & Phân loại'],
+            rows: [
+              ['Co giãn cầu theo giá ($E_D$)', '$E_D = \\frac{\\%\\Delta Q_D}{\\%\\Delta P} = Q\'_D(P) \\cdot \\frac{P}{Q_D}$', '$|E_D|>1$: Co giãn nhiều; $|E_D|<1$: Co giãn ít; $|E_D|=1$: Đơn vị; $|E_D|=0$: Hoàn toàn không co giãn; $|E_D|=\\infty$: Hoàn toàn co giãn.'],
+              ['Co giãn khoảng (Arc)', '$E_D = \\frac{(Q_1 - Q_0)/(Q_1 + Q_0)}{(P_1 - P_0)/(P_1 + P_0)}$', 'Tính độ co giãn trung bình giữa 2 mức giá và sản lượng.'],
+              ['Co giãn chéo ($E_{XY}$)', '$E_{XY} = \\frac{\\%\\Delta Q_D(X)}{\\%\\Delta P_Y}$', '$E_{XY}>0$: Thay thế; $E_{XY}<0$: Bổ sung; $E_{XY}=0$: Độc lập.'],
+              ['Co giãn theo thu nhập ($E_I$)', '$E_I = \\frac{\\%\\Delta Q_D}{\\%\\Delta I}$', '$E_I<0$: Hàng thứ cấp; $0<E_I<1$: Thiết yếu; $E_I>1$: Xa xỉ.'],
+              ['Co giãn của cung ($E_S$)', '$E_S = \\frac{\\%\\Delta Q_S}{\\%\\Delta P} = c \\cdot \\frac{P}{Q_S}$', 'Đo mức độ phản ứng của lượng cung khi giá thay đổi.']
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: 'Chương 3',
+        part: 'Vi mô',
+        title: 'Lý thuyết Hành vi Người tiêu dùng',
+        tags: ['huu dung', 'tu', 'mu', 'ngan sach', 'bang quan', 'mrs', 'toi da hoa huu dung'],
+        theories: [
+          '<strong>Quy luật hữu dụng biên giảm dần:</strong> Khi tiêu dùng ngày càng nhiều một hàng hóa, hữu dụng biên thu được từ đơn vị tiêu dùng bổ sung sẽ giảm dần.',
+          'Mối liên hệ TU & MU: Khi $MU > 0 \\Rightarrow TU$ tăng; khi $MU = 0 \\Rightarrow TU$ đạt cực đại ($TU_{\\max}$); khi $MU < 0 \\Rightarrow TU$ giảm.'
+        ],
+        formulas: [
+          { name: 'Tổng hữu dụng & Hữu dụng biên', tex: 'TU = f(Q) \\qquad MU = \\frac{\\Delta TU}{\\Delta Q} = \\frac{dTU}{dQ}', note: 'Đạo hàm bậc nhất của hàm TU.' },
+          { name: 'Đường ngân sách', tex: 'X \\cdot P_X + Y \\cdot P_Y = I \\implies Y = -\\frac{P_X}{P_Y} \\cdot X + \\frac{I}{P_Y}', note: 'Độ dốc là $-P_X / P_Y$.' },
+          { name: 'Tỷ lệ thay thế biên (MRS)', tex: 'MRS_{XY} = -\\frac{\\Delta Y}{\\Delta X} = \\frac{MU_X}{MU_Y}', note: 'Độ dốc của đường bàng quan (đẳng ích).' },
+          { name: 'Tối đa hóa hữu dụng', tex: '\\begin{cases} \\frac{MU_X}{P_X} = \\frac{MU_Y}{P_Y} \\\\ X \\cdot P_X + Y \\cdot P_Y = I \\end{cases}', note: 'Điều kiện cần & đủ cho cân bằng NTD.' }
+        ],
+        tables: []
+      },
+      {
+        id: 4,
+        code: 'Chương 4',
+        part: 'Vi mô',
+        title: 'Lý thuyết Sản xuất & Chi phí Sản xuất',
+        tags: ['san xuat', 'chi phi', 'ap', 'mp', 'mrts', 'tc', 'fc', 'vc', 'afc', 'avc', 'atc', 'mc'],
+        theories: [
+          '<strong>Hàm sản xuất ngắn hạn:</strong> $Q = f(L, K)$ với vốn $K$ cố định trong ngắn hạn.',
+          '<strong>Quy luật năng suất cận biên giảm dần:</strong> Khi gia tăng một đầu vào biến đổi (Lao động $L$) trên đầu vào cố định (Vốn $K$), $MP_L$ có xu hướng giảm dần.',
+          '<strong>Phối hợp đầu vào tối ưu (tối thiểu hóa chi phí):</strong> Đường đẳng phí $L \\cdot P_L + K \\cdot P_K = TC$.'
+        ],
+        formulas: [
+          { name: 'Năng suất trung bình & cận biên của lao động', tex: 'AP_L = \\frac{TP}{L} = \\frac{Q}{L} \\qquad MP_L = \\frac{\\Delta TP}{\\Delta L} = Q\'(L)', note: '' },
+          { name: 'Tỷ lệ thay thế kỹ thuật biên', tex: 'MRTS_{LK} = -\\frac{\\Delta K}{\\Delta L} = \\frac{MP_L}{MP_K}', note: '' },
+          { name: 'Tối thiểu hóa chi phí sản xuất', tex: '\\frac{MP_L}{P_L} = \\frac{MP_K}{P_K} \\quad \\text{và} \\quad L \\cdot P_L + K \\cdot P_K = TC', note: '' }
+        ],
+        tables: [
+          {
+            title: 'Bảng các Công thức Chi phí Sản xuất',
+            headers: ['Chỉ tiêu chi phí', 'Công thức tính', 'Đặc điểm & Ghi chú'],
+            rows: [
+              ['Tổng Chi phí (TC)', '$TC = FC + VC$', '$FC$: cố định (hằng số khi $Q=0$); $VC$: biến đổi.'],
+              ['Chi phí cố định BQ (AFC)', '$AFC = \\frac{FC}{Q}$', 'Luôn giảm dần khi sản lượng $Q$ tăng.'],
+              ['Chi phí biến đổi BQ (AVC)', '$AVC = \\frac{VC}{Q}$', '$AVC_{\\min}$ đạt được khi $AVC = MC$.'],
+              ['Chi phí bình quân (ATC/AC)', '$ATC = \\frac{TC}{Q} = AFC + AVC$', '$ATC_{\\min}$ đạt được khi $ATC = MC$.'],
+              ['Chi phí biên (MC)', '$MC = \\frac{\\Delta TC}{\\Delta Q} = \\frac{dTC}{dQ} = \\frac{dVC}{dQ}$', 'Chi phí tăng thêm khi sản xuất thêm 1 đơn vị sản lượng.']
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: 'Chương 5',
+        part: 'Vi mô',
+        title: 'Các Mô hình Cấu trúc Thị trường',
+        tags: ['cthh', 'canh tranh hoan hao', 'doc quyen', 'lerner', 'hoa von', 'dong cua', 'mr=mc'],
+        theories: [
+          '<strong>Cạnh tranh hoàn hảo (CTHH):</strong> $TR = P \\cdot Q$, $AR = MR = P$. LN max tại $P = MC$. Điểm hòa vốn $P_{hv} = ATC_{\\min}$ ($ATC=MC$); Điểm đóng cửa $P_{đc} = AVC_{\\min}$ ($AVC=MC$). Đường cung ngắn hạn là nhánh $MC$ nằm phía trên $AVC_{\\min}$.',
+          '<strong>4 mức giá quyết định sản xuất (CTHH):</strong> $P > ATC_{\\min}$ (lãi dương, tiếp tục); $P = ATC_{\\min}$ (hòa vốn); $AVC_{\\min} < P < ATC_{\\min}$ (lỗ nhưng vẫn SX bù đắp FC); $P \\le AVC_{\\min}$ (đóng cửa SX).',
+          '<strong>Độc quyền thuần túy:</strong> Cầu $P = aQ + b \\ (a < 0) \\Rightarrow MR = 2aQ + b$ (độ dốc gấp đôi cầu). Thuế $t$/đvsp: $MC_{\\text{mới}} = MC + t$ (giá tăng, sản lượng giảm). Thuế cố định $T$: $P_m, Q_m$ không đổi, lợi nhuận giảm đúng bằng $T$.'
+        ],
+        formulas: [
+          { name: 'Doanh thu biên Độc quyền (MR)', tex: 'P = aQ + b \\implies MR = 2aQ + b', note: 'Tối đa LN: $MR = MC$. Tối đa DT: $MR = 0$.' },
+          { name: 'Chỉ số Lerner (Sức mạnh độc quyền)', tex: 'L = \\frac{P - MC}{P} = \\frac{1}{|E_D|} \\qquad (0 \\le L \\le 1)', note: '$L$ càng gần 1, sức mạnh độc quyền càng lớn.' }
+        ],
+        tables: [
+          {
+            title: 'Bảng so sánh 4 Cấu trúc Thị trường',
+            headers: ['Cấu trúc TT', 'Số DN', 'Sản phẩm', 'Sức mạnh giá', 'Rào cản', 'Điều kiện LN Max'],
+            rows: [
+              ['Cạnh tranh hoàn hảo', 'Vô số', 'Đồng nhất', 'Không có ($P=MC$)', 'Không có', '$P = MR = AR = MC$'],
+              ['Cạnh tranh độc quyền', 'Rất nhiều', 'Khác biệt hóa', 'Một chút', 'Thấp (Quảng cáo)', '$MR = MC \\ (P > MC)$'],
+              ['Độc quyền nhóm', 'Một vài DN lớn', 'Đồng nhất / Khác biệt', 'Khá lớn', 'Cao (Chiến lược)', 'Phụ thuộc lẫn nhau'],
+              ['Độc quyền thuần túy', '1 duy nhất', 'Duy nhất', 'Tối đa (Quyết định P)', 'Rất cao', '$MR = MC$ (dốc gấp 2 Cầu)']
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: 'Chương 6',
+        part: 'Vĩ mô',
+        title: 'Đo lường Sản lượng Quốc gia & Các Chỉ số Kinh tế Vĩ mô',
+        tags: ['gdp', 'gnp', 'nfa', 'cpi', 'lam phat', 'deflator', 'nnp', 'ni', 'pi', 'yd', 'va'],
+        theories: [
+          '<strong>GDP:</strong> Tổng giá trị thị trường của tất cả hàng hóa & dịch vụ cuối cùng được sản xuất trong phạm vi lãnh thổ quốc gia trong một thời kỳ.',
+          '<strong>GNP:</strong> Tổng giá trị hàng hóa & dịch vụ cuối cùng do công dân một nước sản xuất ra trong một thời kỳ ($GNP = GDP + NFA$).'
+        ],
+        formulas: [
+          { name: '3 Phương pháp tính GDP', tex: '\\text{Chi tiêu: } GDP = C + I + G + NX \\ (NX = EX - IM)', note: 'Thu nhập: $GDP = W + R + i + Pr + De + T_{sx}$. GTGT: $GDP = \\sum VA_i$.' },
+          { name: 'GDP Danh nghĩa, Thực tế & Deflator', tex: 'GDP_n^t = \\sum(P_i^t Q_i^t) \\quad | \\quad GDP_r^t = \\sum(P_i^0 Q_i^t) \\quad | \\quad D_{GDP}^t = \\frac{GDP_n^t}{GDP_r^t} \\times 100\\%', note: 'Năm gốc là năm 0.' },
+          { name: 'Các chỉ tiêu thu nhập quốc gia', tex: 'NNP = GNP - De \\quad | \\quad NI = NNP - T_i \\quad | \\quad YD = PI - T_d = C + S', note: '$PI = NI - \\text{LN giữ lại} - \\text{Thuế TNDN} + Tr$.' },
+          { name: 'Chỉ số CPI & Tỷ lệ lạm phát', tex: 'CPI^t = \\frac{\\sum(P_i^t Q_i^0)}{\\sum(P_i^0 Q_i^0)} \\times 100\\% \\qquad \\pi_t = \\frac{CPI_t - CPI_{t-1}}{CPI_{t-1}} \\times 100\\%', note: '' }
+        ],
+        tables: []
+      },
+      {
+        id: 7,
+        code: 'Chương 7',
+        part: 'Vĩ mô',
+        title: 'Thất nghiệp & Lạm phát',
+        tags: ['that nghiep', 'lam phat', 'okun', 'phillips', 'lfpr', 'frictional', 'structural', 'cyclical'],
+        theories: [
+          '<strong>Phân loại thất nghiệp:</strong> Tạm thời (Frictional — chuyển việc), Cơ cấu (Structural — lệch kỹ năng), Chu kỳ (Cyclical — suy thoái thiếu tổng cầu).',
+          '<strong>Thất nghiệp tự nhiên ($u^*$):</strong> $u^* = u_{\\text{tạm thời}} + u_{\\text{cơ cấu}}$ (khi $Y = Y^*$).',
+          '<strong>Đường Phillips:</strong> Ngắn hạn đánh đổi giữa lạm phát ($\\pi$) và thất nghiệp ($u$). Dài hạn thẳng đứng tại mức thất nghiệp tự nhiên $u^*$.'
+        ],
+        formulas: [
+          { name: 'Lực lượng lao động & Tỷ lệ thất nghiệp', tex: 'L = E + U \\qquad u = \\frac{U}{L} \\times 100\\% \\qquad LFPR = \\frac{L}{\\text{Dân số trưởng thành}} \\times 100\\%', note: '' },
+          { name: 'Định luật Okun', tex: '\\frac{Y - Y^*}{Y^*} = -\\alpha (u - u^*) \\qquad (\\alpha \\in [2; 2.5])', note: 'Thất nghiệp tăng 1% trên mức tự nhiên làm giảm sản lượng ~2%–2.5%.' }
+        ],
+        tables: []
+      },
+      {
+        id: 8,
+        code: 'Chương 8',
+        part: 'Vĩ mô',
+        title: 'Tổng Cầu (AD), Tổng Cung (AS) & Mô hình Keynes',
+        tags: ['ad', 'as', 'keynes', 'mpc', 'mps', 'so nhan', 'tai khoa', 'sras', 'lras', 'mpm'],
+        theories: [
+          '<strong>Cân bằng thị trường hàng hóa Keynes:</strong> $Y = PE$ với $PE = C + I + G + NX$ và $C = \\bar{C} + MPC \\cdot Y_D$ ($Y_D = Y - T + Tr$).',
+          '<strong>Tổng cung:</strong> Đường SRAS dốc lên (tiền lương & giá cả đàn hồi chậm). Đường LRAS thẳng đứng tại sản lượng tiềm năng $Y^*$.'
+        ],
+        formulas: [
+          { name: 'Xu hướng tiêu dùng & tiết kiệm biên', tex: 'MPC = \\frac{\\Delta C}{\\Delta Y_D} \\quad | \\quad MPS = \\frac{\\Delta S}{\\Delta Y_D} \\quad | \\quad MPC + MPS = 1', note: '$0 < MPC < 1$.' },
+          { name: 'Số nhân Chi tiêu (Expenditure Multiplier)', tex: 'm = \\frac{1}{1 - MPC(1 - t) + MPM} \\qquad \\Delta Y = m \\cdot \\Delta AD_0', note: '$t$: thuế suất biên, $MPM$: xu hướng nhập khẩu biên.' }
+        ],
+        tables: [
+          {
+            title: 'Tác động của Chính sách Tài khóa (Fiscal Policy)',
+            headers: ['Loại chính sách', 'Công cụ thực hiện', 'Tác động Kinh tế Vĩ mô'],
+            rows: [
+              ['Tài khóa Mở rộng', 'Tăng $G$ và/hoặc Giảm $T$', 'Tăng $AD$ (dịch phải), tăng $Y$, giảm thất nghiệp $u$, có thể làm tăng lạm phát $P$.'],
+              ['Tài khóa Thắt chặt', 'Giảm $G$ và/hoặc Tăng $T$', 'Giảm $AD$ (dịch trái), giảm áp lực lạm phát $P$, làm giảm $Y$ và tăng thất nghiệp $u$.']
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        code: 'Chương 9',
+        part: 'Vĩ mô',
+        title: 'Tiền tệ, Hệ thống Ngân hàng & Đường LM',
+        tags: ['tien te', 'mb', 'ms', 'mm', 'cr', 'rr', 'cau tien', 'md', 'lm', 'ngan hang'],
+        theories: [
+          '<strong>Khối tiền tệ & dự trữ:</strong> $MB = C + R$ (Tiền cơ sở), $MS = C + D$ (Cung tiền). Tỷ lệ dự trữ thực tế $rr = R/D = rr_{\\text{bắt buộc}} + rr_{\\text{vượt mức}}$.',
+          '<strong>Độ dốc & dịch chuyển đường LM:</strong> Phụ thuộc $k/h$ (dốc hơn khi $k$ tăng, $h$ giảm; nằm ngang khi $h \\to \\infty$; thẳng đứng khi $h = 0$). Khi $MS/P$ tăng $\\Rightarrow$ đường LM dịch phải.'
+        ],
+        formulas: [
+          { name: 'Số nhân tiền tệ (Money Multiplier)', tex: 'mm = \\frac{cr + 1}{cr + rr} \\qquad MS = mm \\cdot MB', note: 'Trường hợp đơn giản ($cr=0$): $mm = 1/rr$.' },
+          { name: 'Cầu tiền & Cân bằng thị trường tiền tệ', tex: 'MD = k \\cdot Y - h \\cdot r \\qquad \\frac{MS}{P} = k \\cdot Y - h \\cdot r', note: '' },
+          { name: 'Phương trình Đường LM', tex: 'r = \\frac{1}{h} \\left( k \\cdot Y - \\frac{MS}{P} \\right)', note: 'Biểu diễn các kết hợp $(r, Y)$ giúp thị trường tiền tệ cân bằng.' }
+        ],
+        tables: []
+      },
+      {
+        id: 10,
+        code: 'Chương 10',
+        part: 'Vĩ mô',
+        title: 'Mô hình IS-LM & Chính sách Kinh tế Vĩ mô trong Nền Kinh tế Mở',
+        tags: ['is-lm', 'is', 'lm', 'crowding-out', 'thoai lui', 'mundell-fleming', 'bp', 'ty gia', 'co dinh', 'tha noi'],
+        theories: [
+          '<strong>Cân bằng đồng thời IS-LM:</strong> Giao điểm của đường IS (dốc xuống) và đường LM (dốc lên) xác định $(r^*, Y^*)$.',
+          '<strong>Chính sách Tài khóa mở rộng ($G\\uparrow$ hoặc $T\\downarrow$):</strong> IS dịch phải $\\Rightarrow Y\\uparrow$ và $r\\uparrow$. Lãi suất tăng gây <em>Hiện tượng thoái lui đầu tư (Crowding-out effect)</em>.',
+          '<strong>Chính sách Tiền tệ mở rộng ($MS\\uparrow$):</strong> LM dịch phải $\\Rightarrow Y\\uparrow$ và $r\\downarrow$.',
+          '<strong>Mô hình Mundell-Fleming (Tỷ giá cố định vs Thả nổi):</strong> Tỷ giá cố định: CSTT hoàn toàn mất hiệu lực, CSTK hiệu lực tối đa. Tỷ giá thả nổi: CSTT hiệu lực tối đa, CSTK mất hiệu lực (bù trừ bởi $NX$).'
+        ],
+        formulas: [
+          { name: 'Phương trình Đường IS', tex: 'Y = C(Y - T) + I(r) + G + NX(Y)', note: 'Thị trường hàng hóa cân bằng.' },
+          { name: 'Cán cân Thanh toán (BP)', tex: 'BP = NX + KA = 0', note: '$NX$: cán cân vãng lai, $KA$: cán cân vốn.' }
+        ],
+        tables: []
+      }
+    ];
+
+    /* ======================================================
+       40 VERIFIED EXAM QUESTIONS (4 PER CHAPTER)
+    ======================================================= */
+    const BASE_EXAM_QUESTIONS = [
+      // Ch 1
+      { id: 'q1_1', chapter: 'Chương 1', part: 'Vi mô', q: 'Kinh tế học vi mô tập trung nghiên cứu vấn đề nào sau đây?', opts: ['Lạm phát và thất nghiệp toàn quốc', 'Hành vi ứng xử của người tiêu dùng, doanh nghiệp và chính phủ trong phân bổ nguồn lực khan hiếm', 'Tăng trưởng GDP thực tế hàng năm', 'Cán cân thanh toán quốc tế'], ans: 1, exp: 'Theo định nghĩa Chương 1, kinh tế học vi mô nghiên cứu hành vi của các chủ thể nhỏ lẻ trong việc lựa chọn phân bổ nguồn lực khan hiếm.' },
+      { id: 'q1_2', chapter: 'Chương 1', part: 'Vi mô', q: 'Chi phí cơ hội (Opportunity Cost) được định nghĩa là:', opts: ['Tổng chi phí kế toán bằng tiền', 'Giá trị của cơ hội tốt nhất bị bỏ qua khi đưa ra một sự lựa chọn kinh tế', 'Chi phí cố định không đổi khi sản lượng bằng 0', 'Lợi nhuận kinh tế dương'], ans: 1, exp: 'Chi phí cơ hội là giá trị của phương án tốt nhất bị bỏ lỡ khi quyết định chọn một phương án khác.' },
+      { id: 'q1_3', chapter: 'Chương 1', part: 'Vi mô', q: 'Một điểm nằm bên trong đường giới hạn khả năng sản xuất (PPF) thể hiện:', opts: ['Nền kinh tế đạt hiệu quả sản xuất', 'Không khả thi với nguồn lực hiện tại', 'Không hiệu quả, lãng phí nguồn lực', 'Công nghệ đã phát triển vượt bậc'], ans: 2, exp: 'Các điểm bên trong PPF là không hiệu quả (chưa sử dụng hết nguồn lực); trên PPF là hiệu quả; ngoài PPF là không khả thi.' },
+      { id: 'q1_4', chapter: 'Chương 1', part: 'Vi mô', q: 'Điểm nào sau đây là không khả thi đối với nền kinh tế trong điều kiện nguồn lực và công nghệ hiện có?', opts: ['Điểm nằm trên đường PPF', 'Điểm nằm trong đường PPF', 'Điểm nằm ngoài đường PPF', 'Điểm giao với trục hoành'], ans: 2, exp: 'Các điểm nằm ngoài đường PPF vượt quá giới hạn nguồn lực và công nghệ hiện tại nên không khả thi.' },
+      // Ch 2
+      { id: 'q2_1', chapter: 'Chương 2', part: 'Vi mô', q: 'Cho hàm cầu $Q_D = 100 - 2P$ và hàm cung $Q_S = 20 + 2P$. Giá cân bằng $P_e$ và sản lượng cân bằng $Q_e$ là:', opts: ['$P_e = 20, Q_e = 60$', '$P_e = 25, Q_e = 50$', '$P_e = 15, Q_e = 70$', '$P_e = 30, Q_e = 40$'], ans: 0, exp: 'Giải $Q_D = Q_S \\Rightarrow 100 - 2P = 20 + 2P \\Rightarrow 4P = 80 \\Rightarrow P_e = 20$. Thay lại: $Q_e = 100 - 2(20) = 60$.' },
+      { id: 'q2_2', chapter: 'Chương 2', part: 'Vi mô', q: 'Tiếp tục với thị trường trên ($P_{\\max} = 50, P_e = 20, Q_e = 60$), thặng dư tiêu dùng ($CS$) bằng:', opts: ['450', '600', '900', '1200'], ans: 2, exp: '$CS = \\frac{1}{2}(P_{\\max} - P_e) \\cdot Q_e = \\frac{1}{2}(50 - 20) \\cdot 60 = \\frac{1}{2} \\cdot 30 \\cdot 60 = 900$.' },
+      { id: 'q2_3', chapter: 'Chương 2', part: 'Vi mô', q: 'Nếu độ co giãn chéo $E_{XY} > 0$, hai hàng hóa X và Y là:', opts: ['Hàng bổ sung', 'Hàng thay thế', 'Hàng độc lập', 'Hàng thứ cấp'], ans: 1, exp: '$E_{XY} > 0$ nghĩa là giá Y tăng làm cầu X tăng → X và Y là hàng thay thế.' },
+      { id: 'q2_4', chapter: 'Chương 2', part: 'Vi mô', q: 'Khi giá $P < P_e$ (thấp hơn giá cân bằng), thị trường xảy ra trạng thái:', opts: ['Dư thừa hàng hóa ($Q_S > Q_D$)', 'Thiếu hụt hàng hóa ($Q_D > Q_S$)', 'Cân bằng bền vững', 'Thặng dư sản xuất cực đại'], ans: 1, exp: 'Khi $P < P_e$, lượng cầu lớn hơn lượng cung ($Q_D > Q_S$), gây thiếu hụt hàng hóa.' },
+      // Ch 3
+      { id: 'q3_1', chapter: 'Chương 3', part: 'Vi mô', q: 'Tổng hữu dụng ($TU$) đạt cực đại ($TU_{\\max}$) khi hữu dụng biên ($MU$):', opts: ['$MU > 0$', '$MU = 0$', '$MU < 0$', '$MU$ đang tăng'], ans: 1, exp: 'Vì $MU = dTU/dQ$, nên $TU$ đạt cực đại khi $MU = 0$.' },
+      { id: 'q3_2', chapter: 'Chương 3', part: 'Vi mô', q: 'Điều kiện tối đa hóa hữu dụng của người tiêu dùng với thu nhập $I$ là:', opts: ['$MU_X = MU_Y$ và $X + Y = I$', '$\\frac{MU_X}{P_X} = \\frac{MU_Y}{P_Y}$ và $X P_X + Y P_Y = I$', '$\\frac{MU_X}{P_Y} = \\frac{MU_Y}{P_X}$', '$P_X = P_Y$'], ans: 1, exp: 'Người tiêu dùng cân bằng khi hữu dụng biên trên một đồng chi tiêu cho các hàng hóa bằng nhau và nằm trên đường ngân sách.' },
+      { id: 'q3_3', chapter: 'Chương 3', part: 'Vi mô', q: 'Độ dốc của đường bàng quan (tỷ lệ thay thế biên $MRS_{XY}$) được tính bằng:', opts: ['$-P_X / P_Y$', '$MU_X / MU_Y$', '$MU_Y / MU_X$', '$\\Delta X / \\Delta Y$'], ans: 1, exp: '$MRS_{XY} = -\\frac{\\Delta Y}{\\Delta X} = \\frac{MU_X}{MU_Y}$.' },
+      { id: 'q3_4', chapter: 'Chương 3', part: 'Vi mô', q: 'Đường ngân sách $X P_X + Y P_Y = I$ có tung độ góc (giao điểm với trục Y) là:', opts: ['$I / P_X$', '$I / P_Y$', '$-P_X / P_Y$', '$P_X \\cdot P_Y$'], ans: 1, exp: 'Từ $Y = -\\frac{P_X}{P_Y}X + \\frac{I}{P_Y}$, tung độ góc là $I / P_Y$.' },
+      // Ch 4
+      { id: 'q4_1', chapter: 'Chương 4', part: 'Vi mô', q: 'Đường chi phí biến đổi bình quân ($AVC$) đạt giá trị cực tiểu ($AVC_{\\min}$) khi:', opts: ['$AVC = AFC$', '$AVC = MC$', '$ATC = AFC$', '$MC = 0$'], ans: 1, exp: 'Đường $MC$ luôn cắt $AVC$ và $ATC$ tại điểm cực tiểu của chúng.' },
+      { id: 'q4_2', chapter: 'Chương 4', part: 'Vi mô', q: 'Khi sản lượng $Q$ tăng lên, chi phí cố định bình quân ($AFC = FC/Q$) sẽ:', opts: ['Tăng dần', 'Không đổi', 'Luôn giảm dần', 'Giảm rồi tăng'], ans: 2, exp: 'Vì $FC$ là hằng số dương nên khi $Q$ tăng, $AFC = FC/Q$ luôn giảm dần.' },
+      { id: 'q4_3', chapter: 'Chương 4', part: 'Vi mô', q: 'Cho $TC = Q^2 + 10Q + 100$. Chi phí biên $MC$ là:', opts: ['$2Q + 10$', '$Q + 10 + 100/Q$', '$2Q + 110$', '$Q^2 + 10$'], ans: 0, exp: '$MC = \\frac{dTC}{dQ} = 2Q + 10$.' },
+      { id: 'q4_4', chapter: 'Chương 4', part: 'Vi mô', q: 'Điều kiện tối thiểu hóa chi phí sản xuất để phối hợp đầu vào $L, K$ tối ưu là:', opts: ['$MP_L = MP_K$', '$\\frac{MP_L}{P_L} = \\frac{MP_K}{P_K}$ và $L P_L + K P_K = TC$', '$\\frac{AP_L}{P_L} = \\frac{AP_K}{P_K}$', '$P_L = P_K$'], ans: 1, exp: 'Đầu vào tối ưu khi năng suất biên trên một đồng chi phí của lao động và vốn bằng nhau.' },
+      // Ch 5
+      { id: 'q5_1', chapter: 'Chương 5', part: 'Vi mô', q: 'DN độc quyền có cầu $P = 100 - Q$ và $MC = 20$. Sản lượng tối đa hóa lợi nhuận $Q_m$ và giá $P_m$ là:', opts: ['$Q_m = 40, P_m = 60$', '$Q_m = 80, P_m = 20$', '$Q_m = 50, P_m = 50$', '$Q_m = 30, P_m = 70$'], ans: 0, exp: '$MR = 100 - 2Q$. Tối đa LN: $MR = MC \\Rightarrow 100 - 2Q = 20 \\Rightarrow Q_m = 40$. Thay vào cầu: $P_m = 100 - 40 = 60$.' },
+      { id: 'q5_2', chapter: 'Chương 5', part: 'Vi mô', q: 'Với DN độc quyền ở câu trên ($P_m = 60, MC = 20$), chỉ số Lerner $L$ đo sức mạnh độc quyền bằng:', opts: ['$1/3$', '$2/3$', '$1/2$', '$1$'], ans: 1, exp: '$L = \\frac{P - MC}{P} = \\frac{60 - 20}{60} = \\frac{40}{60} = \\frac{2}{3}$.' },
+      { id: 'q5_3', chapter: 'Chương 5', part: 'Vi mô', q: 'Doanh nghiệp cạnh tranh hoàn hảo quyết định đóng cửa sản xuất trong ngắn hạn khi:', opts: ['$P > ATC_{\\min}$', '$AVC_{\\min} < P < ATC_{\\min}$', '$P \\le AVC_{\\min}$', '$P = ATC_{\\min}$'], ans: 2, exp: 'Khi $P \\le AVC_{\\min}$, doanh thu không đủ bù chi phí biến đổi nên DN đóng cửa sản xuất.' },
+      { id: 'q5_4', chapter: 'Chương 5', part: 'Vi mô', q: 'Khi chính phủ đánh thuế cố định $T$ lên DN độc quyền, giá và sản lượng tối ưu ($P_m, Q_m$) sẽ:', opts: ['Giá tăng, sản lượng giảm', 'Giá giảm, sản lượng tăng', 'Giữ nguyên không đổi, chỉ lợi nhuận giảm đúng bằng $T$', 'Cả hai đều giảm'], ans: 2, exp: 'Thuế cố định $T$ không phụ thuộc sản lượng nên $MC$ không đổi → $MR=MC$ cho $(P_m, Q_m)$ giữ nguyên, lợi nhuận giảm đúng bằng $T$.' },
+      // Ch 6
+      { id: 'q6_1', chapter: 'Chương 6', part: 'Vĩ mô', q: 'Theo phương pháp chi tiêu, công thức tính GDP là:', opts: ['$GDP = W + R + i + Pr + De + T_{sx}$', '$GDP = C + I + G + NX$', '$GDP = GNP + NFA$', '$GDP = NNP - De$'], ans: 1, exp: 'Phương pháp chi tiêu: $GDP = C + I + G + NX$ (với $NX = EX - IM$).' },
+      { id: 'q6_2', chapter: 'Chương 6', part: 'Vĩ mô', q: 'Nếu $GDP_n = 1200$ và $GDP_r = 1000$, chỉ số điều chỉnh GDP ($D_{GDP}$) là:', opts: ['83.3%', '100%', '120%', '200%'], ans: 2, exp: '$D_{GDP} = \\frac{GDP_n}{GDP_r} \\times 100\\% = \\frac{1200}{1000} \\times 100\\% = 120\\%$.' },
+      { id: 'q6_3', chapter: 'Chương 6', part: 'Vĩ mô', q: 'Nếu $CPI_{t-1} = 120$ và $CPI_t = 126$, tỷ lệ lạm phát năm $t$ là:', opts: ['4%', '5%', '6%', '10%'], ans: 1, exp: '$\\pi_t = \\frac{126 - 120}{120} \\times 100\\% = \\frac{6}{120} \\times 100\\% = 5\\%$.' },
+      { id: 'q6_4', chapter: 'Chương 6', part: 'Vĩ mô', q: 'Mối quan hệ giữa GNP và GDP là:', opts: ['$GNP = GDP - De$', '$GNP = GDP + NFA$', '$GNP = GDP + T_i$', '$GNP = NI + Tr$'], ans: 1, exp: '$GNP = GDP + NFA$ (thu nhập ròng từ tài sản nước ngoài).' },
+      // Ch 7
+      { id: 'q7_1', chapter: 'Chương 7', part: 'Vĩ mô', q: 'Một nước có 18 triệu người có việc làm và 2 triệu người thất nghiệp. Tỷ lệ thất nghiệp $u$ là:', opts: ['9%', '10%', '11.1%', '12%'], ans: 1, exp: '$L = E + U = 18 + 2 = 20$ triệu. $u = \\frac{U}{L} \\times 100\\% = \\frac{2}{20} \\times 100\\% = 10\\%$.' },
+      { id: 'q7_2', chapter: 'Chương 7', part: 'Vĩ mô', q: 'Theo Định luật Okun với $\\alpha = 2$, nếu thất nghiệp thực tế cao hơn tự nhiên 1.5% ($u - u^* = 1.5\\%$), sản lượng thực tế sẽ:', opts: ['Cao hơn sản lượng tiềm năng 3%', 'Thấp hơn sản lượng tiềm năng 3%', 'Thấp hơn sản lượng tiềm năng 1.5%', 'Không thay đổi'], ans: 1, exp: '$\\frac{Y - Y^*}{Y^*} = -\\alpha(u - u^*) = -2 \\times 1.5\\% = -3\\%$.' },
+      { id: 'q7_3', chapter: 'Chương 7', part: 'Vĩ mô', q: 'Thất nghiệp tự nhiên ($u^*$) bao gồm:', opts: ['Thất nghiệp tạm thời + thất nghiệp chu kỳ', 'Thất nghiệp cơ cấu + thất nghiệp chu kỳ', 'Thất nghiệp tạm thời + thất nghiệp cơ cấu', 'Chỉ thất nghiệp chu kỳ'], ans: 2, exp: '$u^* = u_{\\text{tạm thời}} + u_{\\text{cơ cấu}}$ khi nền kinh tế ở mức sản lượng tiềm năng $Y = Y^*$.' },
+      { id: 'q7_4', chapter: 'Chương 7', part: 'Vĩ mô', q: 'Đường Phillips trong dài hạn có dạng:', opts: ['Dốc xuống từ trái sang phải', 'Dốc lên từ trái sang phải', 'Đường nằm ngang', 'Đường thẳng đứng tại mức thất nghiệp tự nhiên $u^*$'], ans: 3, exp: 'Trong dài hạn không có sự đánh đổi giữa lạm phát và thất nghiệp; đường Phillips thẳng đứng tại $u^*$.' },
+      // Ch 8
+      { id: 'q8_1', chapter: 'Chương 8', part: 'Vĩ mô', q: 'Trong nền kinh tế đóng không thuế ($t=0, MPM=0$), nếu $MPC = 0.8$ thì số nhân chi tiêu $m$ bằng:', opts: ['1.25', '4', '5', '8'], ans: 2, exp: '$m = \\frac{1}{1 - MPC} = \\frac{1}{1 - 0.8} = \\frac{1}{0.2} = 5$.' },
+      { id: 'q8_2', chapter: 'Chương 8', part: 'Vĩ mô', q: 'Nếu $MPC = 0.75$ thì xu hướng tiết kiệm cận biên ($MPS$) bằng:', opts: ['0.25', '0.5', '0.75', '1.25'], ans: 0, exp: 'Vì $MPC + MPS = 1 \\Rightarrow MPS = 1 - 0.75 = 0.25$.' },
+      { id: 'q8_3', chapter: 'Chương 8', part: 'Vĩ mô', q: 'Chính sách tài khóa mở rộng (tăng $G$ hoặc giảm $T$) làm đường tổng cầu $AD$:', opts: ['Dịch trái, giảm $Y$', 'Dịch phải, tăng $Y$ và giảm thất nghiệp $u$', 'Không dịch chuyển', 'Đường SRAS dịch trái'], ans: 1, exp: 'Tăng $G$ hoặc giảm $T$ làm tăng tổng cầu ($AD$ dịch phải), tăng sản lượng $Y$, giảm $u$, có thể gây tăng lạm phát $P$.' },
+      { id: 'q8_4', chapter: 'Chương 8', part: 'Vĩ mô', q: 'Đường tổng cung dài hạn (LRAS) có hình dạng:', opts: ['Nằm ngang', 'Dốc lên', 'Dốc xuống', 'Thẳng đứng tại mức sản lượng tiềm năng $Y^*$'], ans: 3, exp: 'LRAS thẳng đứng tại $Y^*$ vì trong dài hạn giá cả và tiền lương linh hoạt hoàn toàn.' },
+      // Ch 9
+      { id: 'q9_1', chapter: 'Chương 9', part: 'Vĩ mô', q: 'Với tỷ lệ tiền mặt/tiền gửi $cr = 0.2$ và tỷ lệ dự trữ $rr = 0.1$, số nhân tiền tệ $mm$ bằng:', opts: ['2', '3', '4', '5'], ans: 2, exp: '$mm = \\frac{cr + 1}{cr + rr} = \\frac{0.2 + 1}{0.2 + 0.1} = \\frac{1.2}{0.3} = 4$.' },
+      { id: 'q9_2', chapter: 'Chương 9', part: 'Vĩ mô', q: 'Trường hợp đơn giản ($cr = 0$) và tỷ lệ dự trữ bắt buộc $rr = 0.2$, số nhân tiền tệ $mm$ là:', opts: ['2', '4', '5', '10'], ans: 2, exp: 'Khi $cr = 0$, $mm = \\frac{1}{rr} = \\frac{1}{0.2} = 5$.' },
+      { id: 'q9_3', chapter: 'Chương 9', part: 'Vĩ mô', q: 'Khi ngân hàng trung ương tăng cung tiền thực tế ($MS/P$), đường LM sẽ:', opts: ['Dịch sang trái', 'Dịch sang phải', 'Xoay thẳng đứng', 'Không đổi'], ans: 1, exp: 'Từ $r = \\frac{1}{h}(kY - MS/P)$, khi $MS/P$ tăng thì với cùng $Y$, lãi suất $r$ giảm → LM dịch phải.' },
+      { id: 'q9_4', chapter: 'Chương 9', part: 'Vĩ mô', q: 'Đường LM có dạng nằm ngang khi hệ số nhạy cảm của cầu tiền theo lãi suất ($h$):', opts: ['$h = 0$', '$h \\to \\infty$', '$k = 0$', '$k \\to \\infty$'], ans: 1, exp: 'Độ dốc đường LM là $k/h$. Khi $h \\to \\infty$, độ dốc bằng 0 → LM nằm ngang (bẫy thanh khoản).' },
+      // Ch 10
+      { id: 'q10_1', chapter: 'Chương 10', part: 'Vĩ mô', q: 'Trong mô hình IS-LM, chính sách tài khóa mở rộng (tăng $G$) làm đường IS dịch phải dẫn đến:', opts: ['$Y$ giảm, $r$ giảm', '$Y$ tăng, $r$ tăng (gây thoái lui đầu tư)', '$Y$ tăng, $r$ giảm', '$Y$ không đổi, $r$ giảm'], ans: 1, exp: 'IS dịch phải làm $Y\\uparrow$ và $r\\uparrow$, lãi suất cao làm giảm đầu tư tư nhân (hiệu ứng Crowding-out).' },
+      { id: 'q10_2', chapter: 'Chương 10', part: 'Vĩ mô', q: 'Trong mô hình IS-LM, chính sách tiền tệ mở rộng ($MS\\uparrow$) làm:', opts: ['IS dịch phải, $Y\\uparrow, r\\uparrow$', 'LM dịch phải, $Y\\uparrow, r\\downarrow$', 'LM dịch trái, $Y\\downarrow, r\\uparrow$', 'IS dịch trái, $Y\\downarrow, r\\downarrow$'], ans: 1, exp: 'Cung tiền tăng đẩy LM dịch phải → sản lượng tăng ($Y\\uparrow$) và lãi suất giảm ($r\\downarrow$).' },
+      { id: 'q10_3', chapter: 'Chương 10', part: 'Vĩ mô', q: 'Theo mô hình Mundell-Fleming, trong chế độ Tỷ giá Hối đoái Cố định:', opts: ['CSTT có hiệu lực tối đa, CSTK mất hiệu lực', 'CSTT hoàn toàn mất hiệu lực, CSTK có hiệu lực tối đa', 'Cả hai đều mất hiệu lực', 'Cả hai đều có hiệu lực tối đa'], ans: 1, exp: 'Với tỷ giá cố định, NHTW phải can thiệp giữ tỷ giá nên CSTT mất hiệu lực, còn CSTK phát huy hiệu lực tối đa.' },
+      { id: 'q10_4', chapter: 'Chương 10', part: 'Vĩ mô', q: 'Theo mô hình Mundell-Fleming, trong chế độ Tỷ giá Hối đoái Thả nổi:', opts: ['CSTT có hiệu lực tối đa, CSTK mất hiệu lực do bù trừ bởi xuất khẩu ròng', 'CSTK có hiệu lực tối đa', 'Cán cân thanh toán luôn thâm hụt', 'Lãi suất không thể thay đổi'], ans: 0, exp: 'Tỷ giá thả nổi khiến CSTT đạt hiệu lực tối đa, còn CSTK bị triệt tiêu bởi biến động của xuất khẩu ròng $NX$.' }
+    ];
+
+    /* ======================================================
+       UTILITIES: DIACRITICS, MATHJAX, TOAST, CLIPBOARD
+    ======================================================= */
+    function removeDiacritics(str) {
+      if (!str) return '';
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function highlightText(html, query) {
+      if (!query || query.trim().length < 2) return html;
+      const q = removeDiacritics(query.trim());
+      if (!q) return html;
+      // Avoid breaking HTML tags or LaTeX expressions
+      return html.replace(/([^<$]+)(?![^<]*>)/g, (seg) => {
+        const norm = removeDiacritics(seg);
+        const idx = norm.indexOf(q);
+        if (idx === -1) return seg;
+        return seg.slice(0, idx) + '<mark class="hl">' + seg.slice(idx, idx + q.length) + '</mark>' + seg.slice(idx + q.length);
+      });
+    }
+
+    function typesetMath(el) {
+      const target = el ? (Array.isArray(el) ? el : [el]) : [document.body];
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise(target).catch(() => {});
+      } else {
+        setTimeout(() => {
+          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise(target).catch(() => {});
+          }
+        }, 400);
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white border border-slate-700',
+        warn: 'bg-amber-600 text-white'
+      };
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl flex items-center gap-2 animate-fade-up ${colors[type] || colors.info}`;
+      div.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
+    }
+
+    function copyText(text, label = 'Đã sao chép LaTeX!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label, 'success');
+      } catch (e) {
+        showToast('Không thể sao chép', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ======================================================
+       THEME & NAVIGATION
+    ======================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem('econmaster_theme_v1');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeIcon();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('econmaster_theme_v1', isDark ? 'dark' : 'light');
+      updateThemeIcon();
+      if (sdChart) updateSDGraph();
+      if (islmChart) updateISLMGraph();
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('themeIcon');
+      const isDark = document.documentElement.classList.contains('dark');
+      icon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-indigo-600 text-sm';
+    }
+
+    function switchTab(tab) {
+      window.state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tab}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition whitespace-nowrap ${
+          active ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900'
+        }`;
+      });
+      document.querySelectorAll('.mob-tab-btn').forEach(b => {
+        if (b.dataset.tab === 'camera') return;
+        const active = b.dataset.tab === tab;
+        b.className = `mob-tab-btn flex flex-col items-center gap-1 py-1 ${active ? 'text-cyan-500' : 'text-slate-500 dark:text-slate-400'}`;
+      });
+
+      if (tab === 'lab') {
+        setTimeout(() => { initSDGraph(); initISLMGraph(); typesetMath(activePanel); }, 60);
+      } else if (tab === 'flashcards') {
+        buildFlashcardsDeck();
+      } else if (tab === 'camera') {
+        renderUserLibrary();
+      } else if (tab === 'exam') {
+        updateExamBankInfo();
+        renderExamHistory();
+      } else {
+        typesetMath(activePanel);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPrintSheet() {
+      switchTab('knowledge');
+      document.querySelectorAll('.chapter-body').forEach(b => b.classList.remove('hidden'));
+      setTimeout(() => window.print(), 250);
+    }
+
+    /* ======================================================
+       TAB 1: KNOWLEDGE RENDERING, SEARCH, BOOKMARKS
+    ======================================================= */
+    function renderQuickJump() {
+      const list = document.getElementById('quickJumpList');
+      list.innerHTML = CHAPTERS_DATA.map(ch => `
+        <button onclick="jumpToChapter(${ch.id})" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+          <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ch.part === 'Vi mô' ? 'bg-cyan-500' : 'bg-amber-500'}"></span>
+          <span class="truncate"><b class="font-semibold">${ch.code}:</b> ${ch.title}</span>
+        </button>
+      `).join('');
+    }
+
+    function jumpToChapter(id) {
+      switchTab('knowledge');
+      setKnowledgeFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`chapter-card-${id}`);
+        if (el) {
+          const body = el.querySelector('.chapter-body');
+          if (body) body.classList.remove('hidden');
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+
+    let allExpanded = true;
+    function toggleAllChapters() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.chapter-body').forEach(b => b.classList.toggle('hidden', !allExpanded));
+    }
+
+    function setKnowledgeFilter(f) {
+      window.state.knowledgeFilter = f;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === f;
+        btn.className = `filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition border ${
+          active ? 'bg-cyan-500 text-white border-cyan-500 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-cyan-400'
+        }`;
+      });
+      renderKnowledge();
+    }
+
+    function toggleBookmark(id) {
+      const idx = window.state.bookmarks.indexOf(id);
+      if (idx === -1) {
+        window.state.bookmarks.push(id);
+        showToast('Đã lưu vào mục Yêu thích!', 'success');
+      } else {
+        window.state.bookmarks.splice(idx, 1);
+        showToast('Đã bỏ lưu', 'info');
+      }
+      document.getElementById('bookmarkCountChip').textContent = window.state.bookmarks.length;
+      window.persistMeta();
+      renderKnowledge();
+      if (window.state.activeTab === 'camera') renderUserLibrary();
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      window.state.searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderKnowledge();
+    }
+
+    function renderKnowledge() {
+      const container = document.getElementById('knowledgeContainer');
+      const f = window.state.knowledgeFilter;
+      const q = (window.state.searchQuery || '').trim();
+      const qNorm = removeDiacritics(q);
+
+      document.getElementById('bookmarkCountChip').textContent = window.state.bookmarks.length;
+      document.getElementById('navPhotoCount').textContent = window.state.userEntries.length;
+
+      let html = '';
+      let matchCount = 0;
+
+      // Render Chapters
+      if (f !== 'photos') {
+        const filteredChapters = CHAPTERS_DATA.filter(ch => {
+          if (f === 'micro' && ch.part !== 'Vi mô') return false;
+          if (f === 'macro' && ch.part !== 'Vĩ mô') return false;
+          if (f === 'tables' && (!ch.tables || ch.tables.length === 0)) return false;
+          if (f === 'bookmarked') {
+            const hasSaved = window.state.bookmarks.includes(`ch_${ch.id}`) || ch.formulas.some((_, i) => window.state.bookmarks.includes(`ch_${ch.id}_f_${i}`));
+            if (!hasSaved) return false;
+          }
+          if (!qNorm) return true;
+          const haystack = removeDiacritics([
+            ch.code, ch.part, ch.title, ch.tags.join(' '),
+            ch.theories.join(' '),
+            ch.formulas.map(fm => fm.name + ' ' + fm.tex + ' ' + fm.note).join(' '),
+            ch.tables.map(t => t.title + ' ' + t.rows.flat().join(' ')).join(' ')
+          ].join(' '));
+          return haystack.includes(qNorm);
+        });
+
+        matchCount += filteredChapters.length;
+        html += filteredChapters.map(ch => {
+          const isMicro = ch.part === 'Vi mô';
+          const badgeClass = isMicro ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+          const isChSaved = window.state.bookmarks.includes(`ch_${ch.id}`);
+
+          return `
+            <article id="chapter-card-${ch.id}" class="chapter-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border ${badgeClass}">${ch.part}</span>
+                    <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">${ch.code}</span>
+                  </div>
+                  <h2 class="font-bold text-sm sm:text-base leading-snug">${highlightText(ch.title, q)}</h2>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 no-print">
+                  <button onclick="event.stopPropagation(); toggleBookmark('ch_${ch.id}')" title="Lưu chương" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center">
+                    <i class="fa-${isChSaved ? 'solid text-amber-400' : 'regular text-slate-400'} fa-bookmark text-xs"></i>
+                  </button>
+                  <button onclick="event.stopPropagation(); askAiExplain('${escapeHtml(ch.code + ': ' + ch.title)}')" title="Hỏi AI giải thích sâu" class="w-8 h-8 rounded-lg hover:bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                  </button>
+                  <i class="fa-solid fa-chevron-down text-xs text-slate-400 ml-1"></i>
+                </div>
+              </div>
+
+              <div class="chapter-body px-4 pb-4 space-y-3 border-t border-slate-100 dark:border-slate-800/70 pt-3">
+                ${(f !== 'formulas' && f !== 'tables') ? `
+                  <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    ${ch.theories.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-angle-right ${isMicro ? 'text-cyan-500' : 'text-amber-500'} mt-1 text-xs shrink-0"></i><span>${highlightText(t, q)}</span></li>`).join('')}
+                  </ul>
+                ` : ''}
+
+                ${(f !== 'tables' && ch.formulas.length) ? `
+                  <div class="grid grid-cols-1 gap-2.5">
+                    ${ch.formulas.map((fm, fi) => {
+                      const fId = `ch_${ch.id}_f_${fi}`;
+                      const saved = window.state.bookmarks.includes(fId);
+                      return `
+                        <div class="formula-box p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                          <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-bold ${isMicro ? 'text-cyan-600 dark:text-cyan-400' : 'text-amber-600 dark:text-amber-400'}">${highlightText(fm.name, q)}</span>
+                            <div class="flex items-center gap-1 no-print">
+                              <button onclick="copyText('${fm.tex.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', 'Đã sao chép LaTeX!')" title="Sao chép LaTeX" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 transition">
+                                <i class="fa-regular fa-copy mr-1"></i>LaTeX
+                              </button>
+                              <button onclick="toggleBookmark('${fId}')" title="Lưu công thức" class="w-7 h-7 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center">
+                                <i class="fa-${saved ? 'solid text-amber-400' : 'regular text-slate-400'} fa-bookmark text-[11px]"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="text-sm sm:text-base overflow-x-auto">$$${fm.tex}$$</div>
+                          ${fm.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${fm.note}</p>` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
+
+                ${(f !== 'formulas' && ch.tables.length) ? ch.tables.map(tbl => `
+                  <div class="pt-1">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">${tbl.title}</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                      <table class="w-full text-xs text-left border-collapse">
+                        <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                          <tr>${tbl.headers.map(h => `<th class="p-2.5 font-bold whitespace-nowrap">${h}</th>`).join('')}</tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                          ${tbl.rows.map(r => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">${r.map(c => `<td class="p-2.5 align-top">${highlightText(c, q)}</td>`).join('')}</tr>`).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                `).join('') : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render User-Submitted Photo Knowledge matching search/filter
+      if (f === 'all' || f === 'photos' || f === 'bookmarked' || f === 'micro' || f === 'macro') {
+        const matchedPhotos = window.state.userEntries.filter(u => {
+          if (f === 'micro' && u.part !== 'Vi mô') return false;
+          if (f === 'macro' && u.part !== 'Vĩ mô') return false;
+          if (f === 'bookmarked' && !window.state.bookmarks.includes(`u_${u.id}`)) return false;
+          if (!qNorm) return true;
+          const h = removeDiacritics([u.title, u.chapter, u.part, u.theory, (u.formulas || []).join(' '), u.symbols, u.example, (u.tags || []).join(' ')].join(' '));
+          return h.includes(qNorm);
+        });
+
+        if (matchedPhotos.length) {
+          matchCount += matchedPhotos.length;
+          html += `
+            <div class="pt-3">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <i class="fa-solid fa-camera mr-1"></i>Kiến thức & Công thức từ ảnh bạn đã gửi (${matchedPhotos.length})
+                </span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${matchedPhotos.map(u => renderUserEntryCard(u, q)).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (!html) {
+        html = `<div class="p-10 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 text-sm">
+          <i class="fa-regular fa-face-meh text-3xl mb-2 block"></i>
+          Không tìm thấy kết quả phù hợp. Thử từ khóa khác hoặc chụp ảnh thêm kiến thức mới!
+        </div>`;
+      }
+
+      container.innerHTML = html;
+
+      const banner = document.getElementById('searchStatusBanner');
+      if (q) {
+        banner.classList.remove('hidden');
+        document.getElementById('searchStatusText').textContent = `Tìm thấy ${matchCount} mục cho từ khóa "${q}"`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      typesetMath(container);
+    }
+
+    function renderUserEntryCard(u, q = '') {
+      const saved = window.state.bookmarks.includes(`u_${u.id}`);
+      const formulasHtml = (u.formulas || []).map(f => {
+        const clean = f.trim().replace(/^\$+|\$+$/g, '');
+        return `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs overflow-x-auto">$$${clean}$$</div>`;
+      }).join('');
+      return `
+        <div class="chapter-card p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/25 shadow-sm flex flex-col gap-2">
+          <div class="flex items-start gap-3">
+            ${u.imageData ? `<img src="${u.imageData}" alt="Ảnh kiến thức" onclick="openLightbox(this.src)" class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0 cursor-zoom-in" />` : `<div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-note-sticky"></i></div>`}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${escapeHtml(u.part || 'Khác')}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(u.chapter || 'Bổ sung')}</span>
+              </div>
+              <h4 class="font-bold text-sm truncate">${highlightText(escapeHtml(u.title), q)}</h4>
+              ${u.theory ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-0.5">${highlightText(escapeHtml(u.theory), q)}</p>` : ''}
+            </div>
+          </div>
+          ${formulasHtml}
+          ${u.symbols ? `<p class="text-[11px] text-slate-500 dark:text-slate-400"><b>Ký hiệu:</b> ${escapeHtml(u.symbols)}</p>` : ''}
+          ${u.example ? `<p class="text-[11px] text-indigo-500 dark:text-indigo-300"><b>Lưu ý/VD:</b> ${escapeHtml(u.example)}</p>` : ''}
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 no-print">
+            <span class="text-[10px] text-slate-400">${new Date(u.createdAt || Date.now()).toLocaleDateString('vi-VN')}</span>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleBookmark('u_${u.id}')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center" title="Lưu"><i class="fa-${saved ? 'solid text-amber-400' : 'regular text-slate-400'} fa-bookmark text-[11px]"></i></button>
+              <button onclick="editUserEntry('${u.id}')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-cyan-500 flex items-center justify-center" title="Sửa"><i class="fa-solid fa-pen text-[11px]"></i></button>
+              <button onclick="deleteUserEntry('${u.id}')" class="w-7 h-7 rounded-lg hover:bg-rose-500/15 text-rose-500 flex items-center justify-center" title="Xóa"><i class="fa-solid fa-trash text-[11px]"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ======================================================
+       TAB 2: CAMERA, IMAGE COMPRESSION & GEMINI EXTRACTION
+    ======================================================= */
+    let activeMediaStream = null;
+    let currentFacingMode = 'environment';
+
+    async function startCameraModal() {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-3">
+          <div class="w-full max-w-lg rounded-3xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl">
+            <div class="p-3 flex items-center justify-between border-b border-slate-800 text-white">
+              <span class="text-sm font-bold"><i class="fa-solid fa-camera text-cyan-400 mr-2"></i>Chụp ảnh công thức / vở ghi</span>
+              <button onclick="closeCameraModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="relative bg-black aspect-[4/3]">
+              <video id="cameraVideoEl" autoplay playsinline class="w-full h-full object-cover"></video>
+              <div class="absolute inset-4 border-2 border-dashed border-cyan-400/50 rounded-2xl pointer-events-none"></div>
+            </div>
+            <div class="p-4 flex items-center justify-center gap-4 bg-slate-950">
+              <button onclick="switchCameraFacing()" class="w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-slate-700 flex items-center justify-center" title="Đổi camera"><i class="fa-solid fa-camera-rotate"></i></button>
+              <button onclick="captureCameraFrame()" class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 border-4 border-white shadow-xl flex items-center justify-center text-slate-950 text-xl active:scale-95 transition"><i class="fa-solid fa-circle-dot"></i></button>
+              <button onclick="closeCameraModal()" class="w-11 h-11 rounded-full bg-slate-800 text-rose-400 hover:bg-slate-700 flex items-center justify-center" title="Hủy"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+      await openCameraStream();
+    }
+
+    async function openCameraStream() {
+      try {
+        if (activeMediaStream) activeMediaStream.getTracks().forEach(t => t.stop());
+        activeMediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: currentFacingMode }, audio: false
+        });
+        const v = document.getElementById('cameraVideoEl');
+        if (v) v.srcObject = activeMediaStream;
+      } catch (err) {
+        closeCameraModal();
+        showToast('Không thể mở camera trực tiếp. Vui lòng dùng nút "Camera máy" hoặc "Chọn ảnh".', 'warn');
+      }
+    }
+
+    function switchCameraFacing() {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      openCameraStream();
+    }
+
+    function captureCameraFrame() {
+      const video = document.getElementById('cameraVideoEl');
+      if (!video) return;
+      const canvas = document.createElement('canvas');
+      const maxW = 800;
+      const scale = Math.min(1, maxW / (video.videoWidth || 800));
+      canvas.width = (video.videoWidth || 800) * scale;
+      canvas.height = (video.videoHeight || 600) * scale;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+      closeCameraModal();
+      setSelectedPhoto(dataUrl);
+      showToast('Đã chụp ảnh & nén tối ưu!', 'success');
+    }
+
+    function closeCameraModal() {
+      if (activeMediaStream) {
+        activeMediaStream.getTracks().forEach(t => t.stop());
+        activeMediaStream = null;
+      }
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageFileInput(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file);
+        setSelectedPhoto(dataUrl);
+        showToast('Đã tải & nén ảnh thành công!', 'success');
+      } catch (err) {
+        showToast('Lỗi đọc tệp ảnh', 'error');
+      }
+      e.target.value = '';
+    }
+
+    function setSelectedPhoto(dataUrl) {
+      window.state.selectedPhotoBase64 = dataUrl;
+      const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+      window.state.selectedPhotoSizeKB = kb;
+      document.getElementById('photoPreviewImg').src = dataUrl;
+      document.getElementById('photoSizeLabel').textContent = `${kb} KB`;
+      document.getElementById('photoPreviewWrap').classList.remove('hidden');
+    }
+
+    function clearSelectedPhoto() {
+      window.state.selectedPhotoBase64 = null;
+      document.getElementById('photoPreviewWrap').classList.add('hidden');
+      document.getElementById('photoPreviewImg').src = '';
+    }
+
+    async function extractFormulaWithAI() {
+      if (!window.state.selectedPhotoBase64) return showToast('Vui lòng chụp hoặc tải ảnh trước!', 'warn');
+      const btn = document.getElementById('btnExtractAI');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang phân tích ảnh...`;
+
+      try {
+        const base64Clean = window.state.selectedPhotoBase64.split(',')[1];
+        const note = document.getElementById('photoNoteInput').value.trim();
+        const chSel = document.getElementById('photoChapterSelect').value;
+
+        const prompt = `Bạn là giảng viên Kinh tế học (Vi mô & Vĩ mô) người Việt. Hãy đọc kỹ ảnh này và trích xuất kiến thức/công thức thành JSON thuần với các trường:
+- title: Tiêu đề ngắn gọn (tiếng Việt)
+- part: "Vi mô" hoặc "Vĩ mô" hoặc "Khác"
+- chapter: "${chSel === 'auto' ? 'Chương 1 đến Chương 10 hoặc Bổ sung' : chSel}"
+- theory: Giải thích lý thuyết súc tích
+- formulas: mảng các chuỗi LaTeX thuần (không kèm $$)
+- symbols: giải thích biến số/ký hiệu
+- example: ví dụ hoặc lưu ý ngắn khi làm bài
+- tags: mảng từ khóa ngắn để tìm kiếm
+${note ? `Ghi chú của sinh viên: ${note}` : ''}`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: 'image/jpeg', data: base64Clean } }
+            ]
+          }],
+          generationConfig: { responseMimeType: 'application/json' }
+        };
+
+        const result = await window.callGeminiAPI(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(text);
+
+        openExtractForm(parsed);
+        showToast('AI đã trích xuất xong! Kiểm tra & nhấn Lưu.', 'success');
+      } catch (err) {
+        console.debug(err);
+        showToast('Không thể kết nối AI lúc này. Bạn có thể nhập thủ công ở biểu mẫu bên dưới!', 'warn');
+        openManualEntry();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    async function generateQuizFromPhotoAI() {
+      if (!window.state.selectedPhotoBase64) return showToast('Vui lòng chụp hoặc tải ảnh trước!', 'warn');
+      const btn = document.getElementById('btnQuizFromPhoto');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tạo câu hỏi...`;
+
+      try {
+        const base64Clean = window.state.selectedPhotoBase64.split(',')[1];
+        const chSel = document.getElementById('photoChapterSelect').value;
+        const prompt = `Từ nội dung kinh tế học trong ảnh này, hãy tạo 2 câu hỏi trắc nghiệm tiếng Việt có công thức LaTeX ($...$). Trả về JSON array với mỗi phần tử gồm: { "chapter": "${chSel === 'auto' ? 'Từ ảnh đã gửi' : chSel}", "part": "Vi mô" hoặc "Vĩ mô", "q": "câu hỏi", "opts": ["A","B","C","D"], "ans": 0, "exp": "giải thích chi tiết" }`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: 'image/jpeg', data: base64Clean } }
+            ]
+          }],
+          generationConfig: { responseMimeType: 'application/json' }
+        };
+
+        const result = await window.callGeminiAPI(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const qs = JSON.parse(text);
+        if (Array.isArray(qs) && qs.length) {
+          qs.forEach((item, idx) => {
+            window.state.aiQuestions.unshift({
+              id: `ai_${Date.now()}_${idx}`,
+              isPhoto: true,
+              chapter: item.chapter || 'Từ ảnh đã gửi',
+              part: item.part || 'Vi mô',
+              q: item.q,
+              opts: item.opts,
+              ans: Number(item.ans) || 0,
+              exp: item.exp || ''
+            });
+          });
+          window.persistMeta();
+          updateExamBankInfo();
+          showToast(`Đã thêm ${qs.length} câu hỏi mới vào mục Luyện Đề Thi!`, 'success');
+        }
+      } catch (err) {
+        showToast('Chưa thể tạo câu hỏi từ AI lúc này.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    function openManualEntry() {
+      openExtractForm({ title: '', part: 'Vi mô', chapter: 'Bổ sung', theory: '', formulas: [], symbols: '', example: '', tags: [] });
+    }
+
+    function openExtractForm(data, editId = '') {
+      document.getElementById('editingEntryId').value = editId;
+      document.getElementById('extractFormHeading').textContent = editId ? 'Chỉnh sửa kiến thức đã lưu' : 'Kiểm tra & chỉnh sửa trước khi lưu';
+      document.getElementById('extTitle').value = data.title || '';
+      document.getElementById('extPart').value = data.part || 'Vi mô';
+      document.getElementById('extChapter').value = data.chapter || 'Bổ sung';
+      document.getElementById('extTags').value = Array.isArray(data.tags) ? data.tags.join(', ') : (data.tags || '');
+      document.getElementById('extTheory').value = data.theory || '';
+      document.getElementById('extFormulas').value = Array.isArray(data.formulas) ? data.formulas.join('\n') : (data.formulas || '');
+      document.getElementById('extSymbols').value = data.symbols || '';
+      document.getElementById('extExample').value = data.example || '';
+      document.getElementById('extractFormWrap').classList.remove('hidden');
+      previewExtractedMath();
+      document.getElementById('extractFormWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideExtractForm() {
+      document.getElementById('extractFormWrap').classList.add('hidden');
+    }
+
+    function previewExtractedMath() {
+      const val = document.getElementById('extFormulas').value.trim();
+      const box = document.getElementById('extMathPreview');
+      if (!val) { box.innerHTML = '<span class="text-xs text-slate-400">Xem trước công thức LaTeX...</span>'; return; }
+      box.innerHTML = val.split('\n').filter(Boolean).map(l => `<div>$$${l.trim().replace(/^\$+|\$+$/g, '')}$$</div>`).join('');
+      typesetMath(box);
+    }
+
+    function saveUserKnowledgeEntry() {
+      const title = document.getElementById('extTitle').value.trim();
+      if (!title) return showToast('Vui lòng nhập tiêu đề!', 'warn');
+      const editId = document.getElementById('editingEntryId').value;
+      const entry = {
+        id: editId || `entry_${Date.now()}`,
+        title,
+        part: document.getElementById('extPart').value,
+        chapter: document.getElementById('extChapter').value.trim() || 'Bổ sung',
+        tags: document.getElementById('extTags').value.split(',').map(s => s.trim()).filter(Boolean),
+        theory: document.getElementById('extTheory').value.trim(),
+        formulas: document.getElementById('extFormulas').value.split('\n').map(s => s.trim()).filter(Boolean),
+        symbols: document.getElementById('extSymbols').value.trim(),
+        example: document.getElementById('extExample').value.trim(),
+        imageData: window.state.selectedPhotoBase64 || (editId ? (window.state.userEntries.find(x => x.id === editId)?.imageData || null) : null),
+        createdAt: Date.now()
+      };
+
+      if (editId) {
+        const i = window.state.userEntries.findIndex(x => x.id === editId);
+        if (i !== -1) window.state.userEntries[i] = entry;
+      } else {
+        window.state.userEntries.unshift(entry);
+      }
+
+      window.persistEntry(entry);
+      hideExtractForm();
+      clearSelectedPhoto();
+      renderUserLibrary();
+      renderKnowledge();
+      showToast('Đã lưu vào Kho kiến thức!', 'success');
+    }
+
+    function editUserEntry(id) {
+      const u = window.state.userEntries.find(x => x.id === id);
+      if (u) {
+        switchTab('camera');
+        openExtractForm(u, id);
+      }
+    }
+
+    function deleteUserEntry(id) {
+      window.state.userEntries = window.state.userEntries.filter(x => x.id !== id);
+      window.removeEntryCloud(id);
+      renderUserLibrary();
+      renderKnowledge();
+      showToast('Đã xóa mục khỏi thư viện', 'info');
+    }
+
+    function renderUserLibrary() {
+      const grid = document.getElementById('userLibraryGrid');
+      const s = removeDiacritics(document.getElementById('photoLibSearch')?.value || '');
+      const pf = document.getElementById('photoLibPartFilter')?.value || 'all';
+      const list = window.state.userEntries.filter(u => {
+        if (pf !== 'all' && u.part !== pf) return false;
+        if (!s) return true;
+        return removeDiacritics([u.title, u.chapter, u.theory, (u.formulas || []).join(' ')].join(' ')).includes(s);
+      });
+      document.getElementById('userLibraryCount').textContent = window.state.userEntries.length;
+      document.getElementById('navPhotoCount').textContent = window.state.userEntries.length;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-slate-400 text-sm">
+          <i class="fa-regular fa-images text-3xl mb-2 block"></i>
+          Chưa có kiến thức/công thức nào từ ảnh. Hãy chụp hoặc tải ảnh ở phía trên!
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(u => renderUserEntryCard(u)).join('');
+      typesetMath(grid);
+    }
+
+    window.refreshPhotoDependentUI = () => {
+      renderUserLibrary();
+      renderKnowledge();
+    };
+    window.refreshMetaDependentUI = () => {
+      updateExamBankInfo();
+      renderExamHistory();
+      document.getElementById('bookmarkCountChip').textContent = window.state.bookmarks.length;
+    };
+
+    function openLightbox(src) {
+      document.getElementById('modalRoot').innerHTML = `
+        <div onclick="this.remove()" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-zoom-out">
+          <img src="${src}" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl border border-slate-700" />
+        </div>
+      `;
+    }
+
+    // Drag-Drop & Ctrl+V Paste
+    function initDropAndPaste() {
+      const dz = document.getElementById('dropZone');
+      if (dz) {
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-cyan-400'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('border-cyan-400'));
+        dz.addEventListener('drop', async e => {
+          e.preventDefault();
+          dz.classList.remove('border-cyan-400');
+          const file = e.dataTransfer.files?.[0];
+          if (file && file.type.startsWith('image/')) {
+            const url = await compressImageFile(file);
+            switchTab('camera');
+            setSelectedPhoto(url);
+            showToast('Đã nhận ảnh kéo thả!', 'success');
+          }
+        });
+      }
+      window.addEventListener('paste', async e => {
+        const items = e.clipboardData?.items || [];
+        for (const it of items) {
+          if (it.type.startsWith('image/')) {
+            const file = it.getAsFile();
+            const url = await compressImageFile(file);
+            switchTab('camera');
+            setSelectedPhoto(url);
+            showToast('Đã dán ảnh từ clipboard (Ctrl+V)!', 'success');
+            break;
+          }
+        }
+      });
+    }
+
+    /* ======================================================
+       TAB 3: EXAM SIMULATOR
+    ======================================================= */
+    let examState = {
+      mode: 'practice',
+      questions: [],
+      answers: {},
+      flagged: new Set(),
+      cur: 0,
+      timerInt: null,
+      secondsLeft: 0,
+      accuracyChart: null
+    };
+
+    function getAllExamQuestions() {
+      return [...window.state.aiQuestions, ...BASE_EXAM_QUESTIONS];
+    }
+
+    function updateExamBankInfo() {
+      const el = document.getElementById('totalExamBankCount');
+      if (el) el.textContent = getAllExamQuestions().length;
+    }
+
+    function selectExamMode(m) {
+      examState.mode = m;
+      ['practice', 'real'].forEach(k => {
+        const b = document.getElementById(k === 'practice' ? 'modePracticeBtn' : 'modeRealBtn');
+        const active = k === m;
+        b.className = `exam-mode-btn p-2.5 rounded-xl border-2 text-left transition ${
+          active ? 'border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'
+        }`;
+      });
+    }
+
+    function toggleCustomChaptersBox() {
+      const val = document.getElementById('examScopeSelect').value;
+      const box = document.getElementById('customChaptersBox');
+      box.classList.toggle('hidden', val !== 'custom');
+      if (val === 'custom' && !box.dataset.built) {
+        document.getElementById('customChaptersGrid').innerHTML = CHAPTERS_DATA.map(c => `
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" class="custom-ch-chk" value="${c.code}" checked /> ${c.code}
+          </label>
+        `).join('');
+        box.dataset.built = '1';
+      }
+    }
+
+    function startExam(overrideQuestions = null) {
+      let pool = overrideQuestions || getAllExamQuestions();
+      if (!overrideQuestions) {
+        const scope = document.getElementById('examScopeSelect').value;
+        if (scope === 'micro') pool = pool.filter(q => q.part === 'Vi mô');
+        else if (scope === 'macro') pool = pool.filter(q => q.part === 'Vĩ mô');
+        else if (scope === 'photo') pool = pool.filter(q => q.isPhoto);
+        else if (scope === 'custom') {
+          const picked = [...document.querySelectorAll('.custom-ch-chk:checked')].map(c => c.value);
+          pool = pool.filter(q => picked.includes(q.chapter));
+        }
+        if (document.getElementById('shuffleExamChk').checked) {
+          pool = [...pool].sort(() => Math.random() - 0.5);
+        }
+        const limit = Number(document.getElementById('examCountSelect').value) || 20;
+        pool = pool.slice(0, limit);
+      }
+      if (!pool.length) return showToast('Không có câu hỏi nào phù hợp phạm vi đã chọn!', 'warn');
+
+      examState.questions = pool;
+      examState.answers = {};
+      examState.flagged = new Set();
+      examState.cur = 0;
+
+      document.getElementById('examConfigPanel').classList.add('hidden');
+      document.getElementById('examResultPanel').classList.add('hidden');
+      document.getElementById('examRunnerPanel').classList.remove('hidden');
+      document.getElementById('examModeBadge').textContent = examState.mode === 'practice' ? 'Chế độ Luyện tập' : 'Chế độ Thi thật';
+      document.getElementById('examTotalIdx').textContent = pool.length;
+
+      if (examState.timerInt) clearInterval(examState.timerInt);
+      if (examState.mode === 'real') {
+        examState.secondsLeft = Math.max(60, pool.length * 90);
+        document.getElementById('examTimerWrap').classList.remove('hidden');
+        updateTimerText();
+        examState.timerInt = setInterval(() => {
+          examState.secondsLeft--;
+          updateTimerText();
+          if (examState.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        document.getElementById('examTimerWrap').classList.add('hidden');
+      }
+      renderCurrentQuestion();
+    }
+
+    function updateTimerText() {
+      const m = Math.floor(examState.secondsLeft / 60);
+      const s = examState.secondsLeft % 60;
+      document.getElementById('examTimerText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = examState.questions[examState.cur];
+      document.getElementById('examCurIdx').textContent = examState.cur + 1;
+      document.getElementById('examQuestionChapter').textContent = `${q.chapter} • ${q.part}`;
+      document.getElementById('examQuestionText').innerHTML = q.q;
+
+      const picked = examState.answers[q.id];
+      const showAns = examState.mode === 'practice' && picked !== undefined;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('examOptionsList').innerHTML = q.opts.map((opt, idx) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-cyan-400';
+        if (showAns) {
+          if (idx === q.ans) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold';
+          else if (idx === picked && picked !== q.ans) cls = 'border-rose-500 bg-rose-500/15 text-rose-600 dark:text-rose-300';
+        } else if (picked === idx) {
+          cls = 'border-cyan-500 bg-cyan-500/15 font-semibold';
+        }
+        return `
+          <button onclick="pickOption('${q.id}', ${idx})" class="w-full text-left p-3 rounded-xl border-2 text-sm flex items-start gap-3 transition ${cls}">
+            <span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const expBox = document.getElementById('examExplanationBox');
+      if (showAns) {
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `<b class="text-emerald-500"><i class="fa-solid fa-lightbulb mr-1"></i>Giải thích:</b> ${q.exp || 'Không có giải thích thêm.'}`;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      const flagBtn = document.getElementById('flagBtn');
+      const isF = examState.flagged.has(q.id);
+      flagBtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isF ? 'border-amber-400 bg-amber-400/20 text-amber-500' : 'border-slate-300 dark:border-slate-700'}`;
+
+      renderExamPalette();
+      typesetMath(document.getElementById('examRunnerPanel'));
+    }
+
+    function pickOption(qid, idx) {
+      examState.answers[qid] = idx;
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagQuestion() {
+      const qid = examState.questions[examState.cur].id;
+      if (examState.flagged.has(qid)) examState.flagged.delete(qid);
+      else examState.flagged.add(qid);
+      renderCurrentQuestion();
+    }
+
+    function renderExamPalette() {
+      document.getElementById('examPalette').innerHTML = examState.questions.map((q, i) => {
+        const isCur = i === examState.cur;
+        const isAns = examState.answers[q.id] !== undefined;
+        const isF = examState.flagged.has(q.id);
+        let bg = 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+        if (isF) bg = 'bg-amber-400 text-slate-950 font-bold';
+        else if (isAns) bg = 'bg-cyan-500 text-white font-bold';
+        return `<button onclick="examState.cur=${i};renderCurrentQuestion()" class="h-8 rounded-lg text-xs ${bg} ${isCur ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : ''}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function prevQuestion() { if (examState.cur > 0) { examState.cur--; renderCurrentQuestion(); } }
+    function nextQuestion() { if (examState.cur < examState.questions.length - 1) { examState.cur++; renderCurrentQuestion(); } }
+
+    function submitExam() {
+      if (examState.timerInt) clearInterval(examState.timerInt);
+      let correct = 0, wrong = 0, skip = 0;
+      const chStats = {};
+
+      examState.questions.forEach(q => {
+        if (!chStats[q.chapter]) chStats[q.chapter] = { right: 0, total: 0 };
+        chStats[q.chapter].total++;
+        const p = examState.answers[q.id];
+        if (p === undefined) skip++;
+        else if (p === q.ans) { correct++; chStats[q.chapter].right++; }
+        else wrong++;
+      });
+
+      const score = examState.questions.length ? ((correct / examState.questions.length) * 10).toFixed(1) : '0.0';
+      document.getElementById('resScore').textContent = score;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkip').textContent = skip;
+      document.getElementById('btnRetryWrong').classList.toggle('hidden', wrong + skip === 0);
+
+      // Save History
+      window.state.examHistory.unshift({
+        id: Date.now(),
+        score: Number(score),
+        correct, total: examState.questions.length,
+        mode: examState.mode === 'practice' ? 'Luyện tập' : 'Thi thật',
+        date: new Date().toLocaleString('vi-VN')
+      });
+      window.persistMeta();
+
+      document.getElementById('examRunnerPanel').classList.add('hidden');
+      document.getElementById('examResultPanel').classList.remove('hidden');
+
+      renderAccuracyChart(chStats);
+      renderExamReview('all');
+    }
+
+    function renderAccuracyChart(chStats) {
+      const ctx = document.getElementById('examAccuracyChart').getContext('2d');
+      if (examState.accuracyChart) examState.accuracyChart.destroy();
+      const labels = Object.keys(chStats);
+      const data = labels.map(k => Math.round((chStats[k].right / chStats[k].total) * 100));
+      examState.accuracyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: 'Độ chính xác (%)', data, backgroundColor: data.map(v => v >= 70 ? '#10b981' : v >= 40 ? '#f59e0b' : '#f43f5e'), borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { min: 0, max: 100, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderExamReview(filter) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const list = examState.questions.filter(q => {
+        const p = examState.answers[q.id];
+        if (filter === 'wrong') return p !== q.ans;
+        if (filter === 'flagged') return examState.flagged.has(q.id);
+        return true;
+      });
+      const wrap = document.getElementById('examReviewList');
+      wrap.innerHTML = list.map((q, idx) => {
+        const p = examState.answers[q.id];
+        const ok = p === q.ans;
+        return `
+          <div class="p-3 rounded-xl border ${ok ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5'} text-xs space-y-1">
+            <div class="font-bold">${idx + 1}. [${q.chapter}] ${q.q}</div>
+            <div>Bạn chọn: <b>${p !== undefined ? letters[p] : 'Bỏ qua'}</b> • Đáp án đúng: <b class="text-emerald-500">${letters[q.ans]}</b></div>
+            <div class="text-slate-600 dark:text-slate-300"><b>Giải thích:</b> ${q.exp || ''}</div>
+          </div>
+        `;
+      }).join('') || '<div class="text-xs text-slate-400 text-center py-4">Không có câu hỏi nào trong bộ lọc này.</div>';
+      typesetMath(wrap);
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = examState.questions.filter(q => examState.answers[q.id] !== q.ans);
+      if (wrongQs.length) startExam(wrongQs);
+    }
+
+    function exitExam() {
+      if (examState.timerInt) clearInterval(examState.timerInt);
+      document.getElementById('examRunnerPanel').classList.add('hidden');
+      document.getElementById('examResultPanel').classList.add('hidden');
+      document.getElementById('examConfigPanel').classList.remove('hidden');
+      renderExamHistory();
+    }
+
+    function renderExamHistory() {
+      const box = document.getElementById('examHistoryList');
+      if (!window.state.examHistory.length) {
+        box.innerHTML = '<div class="text-slate-400 text-center py-3">Chưa có lịch sử làm bài. Hãy bắt đầu bài thi đầu tiên!</div>';
+        return;
+      }
+      box.innerHTML = window.state.examHistory.slice(0, 8).map(h => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div>
+            <b class="text-sm ${h.score >= 7 ? 'text-emerald-500' : 'text-amber-500'}">${h.score.toFixed(1)} điểm</b>
+            <span class="text-slate-500 ml-2">(${h.correct}/${h.total} đúng • ${h.mode})</span>
+          </div>
+          <span class="text-[11px] text-slate-400">${h.date}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearExamHistory() {
+      window.state.examHistory = [];
+      window.persistMeta();
+      renderExamHistory();
+      showToast('Đã xóa lịch sử làm bài', 'info');
+    }
+
+    function askAiAboutCurrentQuestion() {
+      const q = examState.questions[examState.cur];
+      askAiExplain(`Hãy giải từng bước câu hỏi trắc nghiệm sau: ${q.q} | Các đáp án: ${q.opts.join(' ; ')}`);
+    }
+
+    /* ======================================================
+       TAB 4: INTERACTIVE GRAPHS & CALCULATORS
+    ======================================================= */
+    let sdChart = null;
+    let islmChart = null;
+
+    function initSDGraph() {
+      const ctx = document.getElementById('sdChart')?.getContext('2d');
+      if (!ctx) return;
+      if (sdChart) { updateSDGraph(); return; }
+      sdChart = new Chart(ctx, {
+        type: 'line',
+        data: { datasets: [] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'nearest', intersect: false },
+          scales: {
+            x: { type: 'linear', min: 0, max: 60, title: { display: true, text: 'Sản lượng (Q)' } },
+            y: { min: 0, max: 60, title: { display: true, text: 'Mức giá (P)' } }
+          },
+          plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+      updateSDGraph();
+    }
+
+    function updateSDGraph() {
+      if (!sdChart) return;
+      const dInt = Number(document.getElementById('slDInt').value);
+      const dSlope = Number(document.getElementById('slDSlope').value);
+      const sInt = Number(document.getElementById('slSInt').value);
+      const sSlope = Number(document.getElementById('slSSlope').value);
+      const tax = Number(document.getElementById('slTax').value);
+
+      document.getElementById('valDInt').textContent = dInt;
+      document.getElementById('valDSlope').textContent = dSlope.toFixed(2);
+      document.getElementById('valSInt').textContent = sInt;
+      document.getElementById('valSSlope').textContent = sSlope.toFixed(2);
+      document.getElementById('valTax').textContent = tax;
+
+      const qe0 = Math.max(0, (dInt - sInt) / (dSlope + sSlope));
+      const qe = Math.max(0, (dInt - (sInt + tax)) / (dSlope + sSlope));
+      const pd = dInt - dSlope * qe;
+      const ps = sInt + sSlope * qe;
+      const cs = 0.5 * (dInt - pd) * qe;
+      const psVal = 0.5 * (ps - sInt) * qe;
+      const taxRev = tax * qe;
+      const dwl = 0.5 * tax * Math.max(0, qe0 - qe);
+
+      document.getElementById('kpiPrices').textContent = `${pd.toFixed(1)} / ${ps.toFixed(1)}`;
+      document.getElementById('kpiQty').textContent = qe.toFixed(1);
+      document.getElementById('kpiCS').textContent = cs.toFixed(1);
+      document.getElementById('kpiPS').textContent = psVal.toFixed(1);
+      document.getElementById('kpiTaxRev').textContent = taxRev.toFixed(1);
+      document.getElementById('kpiDWL').textContent = dwl.toFixed(1);
+
+      const qMax = 60;
+      const datasets = [
+        { label: `Cầu (D): P = ${dInt} - ${dSlope.toFixed(2)}Q`, data: [{ x: 0, y: dInt }, { x: qMax, y: dInt - dSlope * qMax }], borderColor: '#06b6d4', backgroundColor: 'rgba(6,182,212,0.12)', borderWidth: 2.5, pointRadius: 0 },
+        { label: `Cung (S): P = ${sInt} + ${sSlope.toFixed(2)}Q`, data: [{ x: 0, y: sInt }, { x: qMax, y: sInt + sSlope * qMax }], borderColor: '#f59e0b', borderWidth: 2.5, pointRadius: 0 },
+        { label: 'Cân bằng E (sau thuế)', data: [{ x: qe, y: pd }], backgroundColor: '#f43f5e', borderColor: '#fff', borderWidth: 2, pointRadius: 6, showLine: false }
+      ];
+      if (tax > 0) {
+        datasets.push({
+          label: `Cung có thuế (S_t): P = ${sInt + tax} + ${sSlope.toFixed(2)}Q`,
+          data: [{ x: 0, y: sInt + tax }, { x: qMax, y: sInt + tax + sSlope * qMax }],
+          borderColor: '#f43f5e', borderDash: [6, 4], borderWidth: 2, pointRadius: 0
+        });
+      }
+      sdChart.data.datasets = datasets;
+      sdChart.options.scales.y.max = Math.max(60, dInt + 5);
+      sdChart.update('none');
+    }
+
+    function resetSDGraph() {
+      document.getElementById('slDInt').value = 50;
+      document.getElementById('slDSlope').value = 0.75;
+      document.getElementById('slSInt').value = 10;
+      document.getElementById('slSSlope').value = 0.25;
+      document.getElementById('slTax').value = 0;
+      updateSDGraph();
+    }
+
+    function initISLMGraph() {
+      const ctx = document.getElementById('islmChart')?.getContext('2d');
+      if (!ctx) return;
+      if (islmChart) { updateISLMGraph(); return; }
+      islmChart = new Chart(ctx, {
+        type: 'line',
+        data: { datasets: [] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { type: 'linear', min: 10, max: 90, title: { display: true, text: 'Thu nhập / Sản lượng (Y)' } },
+            y: { min: 0, max: 18, title: { display: true, text: 'Lãi suất (r %)' } }
+          },
+          plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+      updateISLMGraph();
+    }
+
+    function updateISLMGraph() {
+      if (!islmChart) return;
+      const isShift = Number(document.getElementById('slISShift').value);
+      const lmShift = Number(document.getElementById('slLMShift').value);
+      document.getElementById('valISShift').textContent = (isShift >= 0 ? '+' : '') + isShift;
+      document.getElementById('valLMShift').textContent = (lmShift >= 0 ? '+' : '') + lmShift;
+
+      const isInt = 12 + isShift;
+      const lmInt = 2 - lmShift;
+      const yStar = (isInt - lmInt) / 0.25;
+      const rStar = isInt - 0.1 * yStar;
+
+      document.getElementById('kpiY').textContent = yStar.toFixed(1);
+      document.getElementById('kpiR').textContent = `${rStar.toFixed(2)}%`;
+
+      let insight = 'Trạng thái cân bằng ban đầu theo PDF: $Y^* = 40$ và $r^* = 8\\%$.';
+      if (isShift > 0 && lmShift === 0) insight = '<b>CSTK mở rộng (IS dịch phải):</b> Sản lượng $Y\\uparrow$, lãi suất $r\\uparrow$ → xảy ra <i>hiệu ứng Thoái lui đầu tư (Crowding-out)</i>.';
+      else if (lmShift > 0 && isShift === 0) insight = '<b>CSTT mở rộng (LM dịch phải):</b> Sản lượng $Y\\uparrow$ và lãi suất $r\\downarrow$, kích thích đầu tư.';
+      else if (isShift < 0) insight = '<b>CSTK thắt chặt (IS dịch trái):</b> Giảm áp lực lãi suất & lạm phát nhưng $Y\\downarrow$.';
+      else if (lmShift < 0) insight = '<b>CSTT thắt chặt (LM dịch trái):</b> Lãi suất $r\\uparrow$ và sản lượng $Y\\downarrow$.';
+      const box = document.getElementById('islmInsightBox');
+      box.innerHTML = insight;
+      typesetMath(box);
+
+      islmChart.data.datasets = [
+        { label: `Đường IS (r = ${isInt.toFixed(1)} - 0.1Y)`, data: [{ x: 10, y: isInt - 1 }, { x: 90, y: isInt - 9 }], borderColor: '#6366f1', borderWidth: 2.5, pointRadius: 0 },
+        { label: `Đường LM (r = ${lmInt.toFixed(1)} + 0.15Y)`, data: [{ x: 10, y: lmInt + 1.5 }, { x: 90, y: lmInt + 13.5 }], borderColor: '#f59e0b', borderWidth: 2.5, pointRadius: 0 },
+        { label: 'Cân bằng IS-LM E', data: [{ x: yStar, y: rStar }], backgroundColor: '#f43f5e', borderColor: '#fff', borderWidth: 2, pointRadius: 6, showLine: false }
+      ];
+      islmChart.update('none');
+    }
+
+    function resetISLMGraph() {
+      document.getElementById('slISShift').value = 0;
+      document.getElementById('slLMShift').value = 0;
+      updateISLMGraph();
+    }
+
+    // Calculators
+    function calcArc() {
+      const p0 = +c_p0.value, q0 = +c_q0.value, p1 = +c_p1.value, q1 = +c_q1.value;
+      const dq = (q1 - q0) / (q1 + q0), dp = (p1 - p0) / (p1 + p0);
+      const ed = dq / dp;
+      const absEd = Math.abs(ed);
+      const type = absEd > 1 ? 'Co giãn nhiều' : absEd < 1 ? 'Co giãn ít' : 'Co giãn đơn vị';
+      resArc.innerHTML = `$$E_D = \\frac{${dq.toFixed(4)}}{${dp.toFixed(4)}} = ${ed.toFixed(2)}$$ <b>Phân loại:</b> $|E_D| = ${absEd.toFixed(2)}$ → <b>${type}</b>.`;
+      typesetMath(resArc);
+    }
+    function calcMonopoly() {
+      const b = +c_mb.value, a = +c_ma.value, mc = +c_mc.value;
+      const qm = (b - mc) / (2 * a);
+      const pm = b - a * qm;
+      const qRev = b / (2 * a);
+      const lerner = (pm - mc) / pm;
+      resMono.innerHTML = `$$MR = ${b} - ${2 * a}Q = ${mc} \\implies Q_m = ${qm.toFixed(2)},\\; P_m = ${pm.toFixed(2)}$$ <b>DT max ($MR=0$):</b> $Q = ${qRev.toFixed(2)}$ • <b>Chỉ số Lerner:</b> $L = ${lerner.toFixed(3)}$.`;
+      typesetMath(resMono);
+    }
+    function calcMultiplier() {
+      const mpc = +c_mpc.value, t = +c_t.value, mpm = +c_mpm.value, dad = +c_dad.value;
+      const m = 1 / (1 - mpc * (1 - t) + mpm);
+      const dy = m * dad;
+      resMult.innerHTML = `$$m = \\frac{1}{1 - ${mpc}(1-${t}) + ${mpm}} = ${m.toFixed(2)} \\implies \\Delta Y = ${dy.toFixed(2)}$$`;
+      typesetMath(resMult);
+    }
+    function calcMoneyMult() {
+      const cr = +c_cr.value, rr = +c_rr.value, mb = +c_mb.value;
+      const mm = (cr + 1) / (cr + rr);
+      resMoney.innerHTML = `$$mm = \\frac{${cr}+1}{${cr}+${rr}} = ${mm.toFixed(2)} \\implies MS = mm \\cdot MB = ${(mm * mb).toFixed(2)}$$`;
+      typesetMath(resMoney);
+    }
+    function calcMacroIndices() {
+      const gdpn = +c_gdpn.value, gdpr = +c_gdpr.value, c0 = +c_cpi0.value, c1 = +c_cpi1.value, ug = +c_ugap.value, al = +c_alpha.value;
+      const def = (gdpn / gdpr) * 100;
+      const inf = ((c1 - c0) / c0) * 100;
+      const okun = -al * ug;
+      resMacro.innerHTML = `$$D_{GDP} = ${def.toFixed(1)}\\% \\quad | \\quad \\pi_t = ${inf.toFixed(2)}\\% \\quad | \\quad \\frac{Y - Y^*}{Y^*} = ${okun.toFixed(2)}\\%$$`;
+      typesetMath(resMacro);
+    }
+
+    /* ======================================================
+       TAB 5: FLASHCARDS 3D
+    ======================================================= */
+    let fcDeck = [];
+    let fcIdx = 0;
+
+    function buildFlashcardsDeck() {
+      const f = document.getElementById('fcFilter').value;
+      let cards = [];
+      CHAPTERS_DATA.forEach(ch => {
+        ch.formulas.forEach((fm, i) => {
+          cards.push({ id: `ch_${ch.id}_${i}`, part: ch.part, chapter: ch.code, front: fm.name, back: `$$${fm.tex}$$<div class="text-xs text-indigo-200 mt-2">${fm.note || ''}</div>` });
+        });
+      });
+      window.state.userEntries.forEach(u => {
+        cards.push({
+          id: `u_${u.id}`, isPhoto: true, part: u.part, chapter: u.chapter || 'Ảnh đã gửi',
+          front: u.title,
+          back: (u.formulas || []).map(x => `$$${x.replace(/^\$+|\$+$/g, '')}$$`).join('') + (u.theory ? `<div class="text-xs mt-2">${escapeHtml(u.theory)}</div>` : '')
+        });
+      });
+
+      if (f === 'Vi mô' || f === 'Vĩ mô') cards = cards.filter(c => c.part === f);
+      else if (f === 'photo') cards = cards.filter(c => c.isPhoto);
+      else if (f === 'review') cards = cards.filter(c => window.state.fcStatus[c.id] === 'review');
+
+      fcDeck = cards;
+      fcIdx = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById('fcInner');
+      inner.classList.remove('rotate-y-180');
+      document.getElementById('fcTotal').textContent = fcDeck.length;
+      if (!fcDeck.length) {
+        document.getElementById('fcIndex').textContent = 0;
+        document.getElementById('fcFront').innerHTML = 'Không có thẻ nào trong bộ lọc này.';
+        document.getElementById('fcBack').innerHTML = '';
+        return;
+      }
+      const c = fcDeck[fcIdx];
+      document.getElementById('fcIndex').textContent = fcIdx + 1;
+      document.getElementById('fcChapterBadge').textContent = `${c.chapter} • ${c.part}`;
+      document.getElementById('fcFront').innerHTML = c.front;
+      document.getElementById('fcBack').innerHTML = c.back;
+      const st = window.state.fcStatus[c.id];
+      document.getElementById('fcStatusTag').textContent = st === 'mastered' ? '✓ Đã thuộc' : st === 'review' ? '↻ Cần ôn lại' : '';
+      typesetMath(inner);
+    }
+
+    function flipFlashcard() { document.getElementById('fcInner').classList.toggle('rotate-y-180'); }
+    function prevFlashcard() { if (fcDeck.length) { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); } }
+    function nextFlashcard() { if (fcDeck.length) { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); } }
+    function shuffleFlashcards() { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFlashcard(); showToast('Đã xáo trộn bộ thẻ!', 'info'); }
+    function markFlashcard(status) {
+      if (!fcDeck.length) return;
+      window.state.fcStatus[fcDeck[fcIdx].id] = status;
+      window.persistMeta();
+      showToast(status === 'mastered' ? 'Đã đánh dấu: Đã thuộc!' : 'Đã thêm vào Cần ôn lại', 'success');
+      nextFlashcard();
+    }
+
+    /* ======================================================
+       AI TUTOR DRAWER
+    ======================================================= */
+    function openAiDrawer() { document.getElementById('aiDrawer').classList.remove('hidden'); }
+    function closeAiDrawer() { document.getElementById('aiDrawer').classList.add('hidden'); }
+
+    function askAiExplain(promptText) {
+      openAiDrawer();
+      document.getElementById('aiChatInput').value = `Giải thích dễ hiểu & cho ví dụ ngắn về: ${promptText}`;
+      document.getElementById('aiChatInput').focus();
+    }
+
+    async function sendAiChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const box = document.getElementById('aiChatMessages');
+      box.innerHTML += `<div class="ml-auto max-w-[85%] p-3 rounded-2xl bg-indigo-500 text-white text-xs leading-relaxed">${escapeHtml(text)}</div>`;
+      const loadId = `ai_load_${Date.now()}`;
+      box.innerHTML += `<div id="${loadId}" class="max-w-[85%] p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang suy nghĩ...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await window.callGeminiAPI({
+          contents: [{ parts: [{ text: `Bạn là gia sư Kinh tế học (Vi mô & Vĩ mô) người Việt. Hãy trả lời ngắn gọn, dễ hiểu, dùng công thức LaTeX ($...$) chuẩn xác cho câu hỏi sau:\n${text}` }] }]
+        });
+        const reply = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'Mình chưa có câu trả lời cho câu hỏi này.';
+        const formatted = escapeHtml(reply).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br/>');
+        const el = document.getElementById(loadId);
+        if (el) { el.className = 'max-w-[90%] p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs leading-relaxed'; el.innerHTML = formatted; typesetMath(el); }
+      } catch (err) {
+        const el = document.getElementById(loadId);
+        if (el) el.innerHTML = 'Chưa thể kết nối AI lúc này. Vui lòng thử lại sau nhé!';
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* ======================================================
+       INITIALIZATION
+    ======================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderQuickJump();
+      setKnowledgeFilter('all');
+      selectExamMode('practice');
+      initDropAndPaste();
+      updateExamBankInfo();
+
+      const searchInput = document.getElementById('globalSearchInput');
+      searchInput.addEventListener('input', (e) => {
+        window.state.searchQuery = e.target.value;
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value);
+        if (window.state.activeTab !== 'knowledge') switchTab('knowledge');
+        renderKnowledge();
+      });
+
+      // Keyboard shortcuts for flashcards
+      window.addEventListener('keydown', (e) => {
+        if (window.state.activeTab !== 'flashcards') return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+        if (e.code === 'ArrowRight') nextFlashcard();
+        if (e.code === 'ArrowLeft') prevFlashcard();
+      });
+
+      switchTab('knowledge');
+    });
+  </script>
+</body>
+</html>
